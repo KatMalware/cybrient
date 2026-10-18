@@ -1,0 +1,86 @@
+# --- Secrets / environment ---
+.env
+.env.*
+!.env.example
+
+# --- Python ---
+__pycache__/
+*.py[cod]
+*.egg-info/
+.eggs/
+build/
+dist/
+.venv/
+venv/
+env/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# --- Editor / backup files ---
+*.bak
+*.orig
+*.swp
+*~
+
+# --- Scan artifacts / outputs / logs ---
+cybrient_runs/
+run_output*.log
+*.sarif
+cybrient_report.*
+findings.sarif
+
+# --- External / vendored tools (cloned repos) ---
+SSRFmap/
+Gopherus/
+See-SURF/
+Sn1per-master/
+nikto/
+
+# --- Credentials and private data ---
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+*credentials*.json
+*secrets*.json
+cookies.txt
+.aws/
+.ssh/
+
+# --- Local environments and caches ---
+.python-version
+.coverage
+htmlcov/
+.mypy_cache/
+.pyright/
+.ipynb_checkpoints/
+
+# --- Local scan data and generated artifacts ---
+cybrient_runs/
+run_output*.log
+cybrient_report.*
+findings.sarif
+*.pcap
+*.pcapng
+
+# --- Common local databases / private exports ---
+*.sqlite
+*.sqlite3
+*.db
+
+# --- Local secrets and credentials ---
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+credentials.json
+secrets.json
+secrets.yaml
+secrets.yml

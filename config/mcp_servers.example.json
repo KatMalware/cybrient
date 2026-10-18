@@ -1,0 +1,18 @@
+[
+  {
+    "name": "filesystem",
+    "command": "npx",
+    "args": ["-y", "@modelcontextprotocol/server-filesystem", "/path/to/allow"],
+    "env": {},
+    "enabled": false,
+    "allowed_tools": ["read_file", "list_directory"]
+  },
+  {
+    "name": "example-stdio",
+    "command": "python3",
+    "args": ["/abs/path/to/your_mcp_server.py"],
+    "env": {"API_KEY": "..."},
+    "enabled": false,
+    "allowed_tools": []
+  }
+]

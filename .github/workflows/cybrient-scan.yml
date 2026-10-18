@@ -1,0 +1,28 @@
+name: cybrient-security-scan
+
+on:
+  pull_request:
+    types: [opened, synchronize, reopened]
+
+jobs:
+  security-scan:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Install Cybrient
+        run: pip install -e .
+
+      - name: Run security scan
+        env:
+          CYBRIENT_LLM: ${{ secrets.CYBRIENT_LLM }}
+          LLM_API_KEY: ${{ secrets.LLM_API_KEY }}
+        run: cybrient scan --target ./ --scan-mode quick --non-interactive

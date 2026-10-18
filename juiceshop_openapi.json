@@ -1,0 +1,10 @@
+{
+  "openapi": "3.0.0",
+  "servers": [{"url": "http://localhost:3000"}],
+  "paths": {
+    "/rest/products/search": {"get": {"parameters": [{"name": "q", "in": "query"}]}},
+    "/rest/user/login": {"post": {"requestBody": {"content": {"application/json": {"schema": {"properties": {"email": {"type": "string"}, "password": {"type": "string"}}}}}}}},
+    "/api/Feedbacks": {"post": {"requestBody": {"content": {"application/json": {"schema": {"properties": {"comment": {"type": "string"}, "rating": {"type": "integer"}}}}}}}},
+    "/rest/track-order/{id}": {"get": {"parameters": [{"name": "id", "in": "path"}]}}
+  }
+}

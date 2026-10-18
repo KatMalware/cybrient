@@ -1,0 +1,3296 @@
+{
+  "feed": "cybrient-cve-200",
+  "version": "1.0",
+  "generated_utc": "2026-10-08T17:22:19.986630+00:00",
+  "source": "nuclei-templates (http/cves)",
+  "count": 200,
+  "by_severity": {
+    "critical": 200,
+    "high": 0,
+    "medium": 0,
+    "low": 0,
+    "info": 0,
+    "unknown": 0
+  },
+  "by_year": {
+    "2026": 200
+  },
+  "cves": [
+    {
+      "id": "CVE-2026-0545",
+      "year": 2026,
+      "severity": "critical",
+      "name": "MLflow Job API - Authentication Bypass",
+      "tags": [
+        "cve",
+        "cve2026",
+        "mlflow",
+        "auth-bypass"
+      ],
+      "template": "http/cves/2026/CVE-2026-0545.yaml"
+    },
+    {
+      "id": "CVE-2026-0558",
+      "year": 2026,
+      "severity": "critical",
+      "name": "LolLMS <= 2.2.0 - Unauthenticated File Upload",
+      "tags": [
+        "cve",
+        "cve2026",
+        "lollms",
+        "auth-bypass",
+        "file-upload",
+        "intrusive"
+      ],
+      "template": "http/cves/2026/CVE-2026-0558.yaml"
+    },
+    {
+      "id": "CVE-2026-0650",
+      "year": 2026,
+      "severity": "critical",
+      "name": "OpenFlagr <= 1.1.18 - Authentication Bypass",
+      "tags": [
+        "cve",
+        "cve2026",
+        "openflagr",
+        "authbypass",
+        "unauth",
+        "traversal"
+      ],
+      "template": "http/cves/2026/CVE-2026-0650.yaml"
+    },
+    {
+      "id": "CVE-2026-0740",
+      "year": 2026,
+      "severity": "critical",
+      "name": "Ninja Forms File Uploads <= 3.3.26 - Arbitrary File Upload",
+      "tags": [
+        "cve",
+        "cve2026",
+        "wordpress",
+        "wp",
+        "wp-plugin",
+        "ninja-forms-uploads",
+        "file-upload",
+        "rce",
+        "vkev"
+      ],
+      "template": "http/cves/2026/CVE-2026-0740.yaml"
+    },
+    {
+      "id": "CVE-2026-0768",
+      "year": 2026,
+      "severity": "critical",
+      "name": "Langflow <=1.2.x - Unauthenticated Remote Code Execution via validate_code",
+      "tags": [
+        "cve",
+        "cve2026",
+        "langflow",
+        "rce",
+        "code-injection",
+        "unauth",
+        "vkev"
+      ],
+      "template": "http/cves/2026/CVE-2026-0768.yaml"
+    },
+    {
+      "id": "CVE-2026-0770",
+      "year": 2026,
+      "severity": "critical",
+      "name": "Langflow < 1.3.0 - Remote Code Execution via validate_code() exec()",
+      "tags": [
+        "cve",
+        "cve2026",
+        "langflow",
+        "rce",
+        "authenticated",
+        "vuln",
+        "vkev",
+        "kev"
+      ],
+      "template": "http/cves/2026/CVE-2026-0770.yaml"
+    },
+    {
+      "id": "CVE-2026-0926",
+      "year": 2026,
+      "severity": "critical",
+      "name": "Prodigy Commerce <= 3.3.0 - Local File Inclusion",
+      "tags": [
+        "cve",
+        "cve2026",
+        "wordpress",
+        "wp",
+        "wp-plugin",
+        "lfi",
+        "prodigy-commerce",
+        "unauth"
+      ],
+      "template": "http/cves/2026/CVE-2026-0926.yaml"
+    },
+    {
+      "id": "CVE-2026-10520",
+      "year": 2026,
+      "severity": "critical",
+      "name": "Ivanti Sentry - OS Command Injection",
+      "tags": [
+        "cve",
+        "cve2026",
+        "ivanti",
+        "sentry",
+        "rce",
+        "vkev",
+        "kev"
+      ],
+      "template": "http/cves/2026/CVE-2026-10520.yaml"
+    },
+    {
+      "id": "CVE-2026-10580",
+      "year": 2026,
+      "severity": "critical",
+      "name": "Hippoo Mobile App for WooCommerce <= 1.9.4 - Authentication Bypass to Admin Account Takeover",
+      "tags": [
+        "cve",
+        "cve2026",
+        "wordpress",
+        "wp-plugin",
+        "hippoo",
+        "woocommerce",
+        "intrusive"
+      ],
+      "template": "http/cves/2026/CVE-2026-10580.yaml"
+    },
+    {
+      "id": "CVE-2026-11387",
+      "year": 2026,
+      "severity": "critical",
+      "name": "SMS Alert – SMS & OTP for WooCommerce - Privilege Escalation",
+      "tags": [
+        "cve",
+        "cve2026",
+        "wordpress",
+        "wp-plugin",
+        "sms-alert",
+        "auth-bypass",
+        "account-takeover"
+      ],
+      "template": "http/cves/2026/CVE-2026-11387.yaml"
+    },
+    {
+      "id": "CVE-2026-12227",
+      "year": 2026,
+      "severity": "critical",
+      "name": "Visual Composer <= 45.16.0 - Unauthenticated LFI",
+      "tags": [
+        "cve",
+        "cve2026",
+        "wordpress",
+        "wp-plugin",
+        "visualcomposer",
+        "lfi",
+        "unauth"
+      ],
+      "template": "http/cves/2026/CVE-2026-12227.yaml"
+    },
+    {
+      "id": "CVE-2026-12394",
+      "year": 2026,
+      "severity": "critical",
+      "name": "WordPress MemberGlut < 1.1.5 - Unauthenticated Privilege Escalation",
+      "tags": [
+        "cve",
+        "cve2026",
+        "wordpress",
+        "wp-plugin",
+        "memberglut",
+        "privesc",
+        "unauth",
+        "wp"
+      ],
+      "template": "http/cves/2026/CVE-2026-12394.yaml"
+    },
+    {
+      "id": "CVE-2026-1281",
+      "year": 2026,
+      "severity": "critical",
+      "name": "Ivanti EPMM <=12.7.0.0 - Unauthenticated Code Injection",
+      "tags": [
+        "cve",
+        "cve2026",
+        "ivanti",
+        "epmm",
+        "code-injection",
+        "rce",
+        "unauth",
+        "kev",
+        "vkev",
+        "passive"
+      ],
+      "template": "http/cves/2026/CVE-2026-1281.yaml"
+    },
+    {
+      "id": "CVE-2026-13001",
+      "year": 2026,
+      "severity": "critical",
+      "name": "Podlove Podcast Publisher <= 4.5.1 - Arbitrary File Upload",
+      "tags": [
+        "cve",
+        "cve2026",
+        "wordpress",
+        "wp",
+        "wp-plugin",
+        "podlove",
+        "file-upload",
+        "intrusive"
+      ],
+      "template": "http/cves/2026/CVE-2026-13001.yaml"
+    },
+    {
+      "id": "CVE-2026-1306",
+      "year": 2026,
+      "severity": "critical",
+      "name": "WordPress midi-Synth <= 1.1.0 - Unauthenticated Arbitrary File Upload",
+      "tags": [
+        "cve",
+        "cve2026",
+        "wordpress",
+        "wp-plugin",
+        "midi-synth",
+        "file-upload",
+        "rce",
+        "intrusive"
+      ],
+      "template": "http/cves/2026/CVE-2026-1306.yaml"
+    },
+    {
+      "id": "CVE-2026-1340",
+      "year": 2026,
+      "severity": "critical",
+      "name": "Ivanti EPMM < 12.8.0.0 - Remote Code Execution",
+      "tags": [
+        "cve",
+        "cve2026",
+        "ivanti",
+        "epmm",
+        "mobileiron",
+        "rce",
+        "kev",
+        "passive",
+        "vkev"
+      ],
+      "template": "http/cves/2026/CVE-2026-1340.yaml"
+    },
+    {
+      "id": "CVE-2026-1357",
+      "year": 2026,
+      "severity": "critical",
+      "name": "WPvivid Backup & Migration <= 0.9.123 - Arbitrary File Upload",
+      "tags": [
+        "cve",
+        "cve2026",
+        "wordpress",
+        "wp",
+        "wp-plugin",
+        "wpvivid",
+        "file-upload",
+        "rce",
+        "vkev"
+      ],
+      "template": "http/cves/2026/CVE-2026-1357.yaml"
+    },
+    {
+      "id": "CVE-2026-1405",
+      "year": 2026,
+      "severity": "critical",
+      "name": "WordPress Slider Future <= 1.0.5 - Unauthenticated Arbitrary File Upload",
+      "tags": [
+        "cve",
+        "cve2026",
+        "wordpress",
+        "wp-plugin",
+        "slider-future",
+        "file-upload",
+        "rce",
+        "oast",
+        "vkev"
+      ],
+      "template": "http/cves/2026/CVE-2026-1405.yaml"
+    },
+    {
+      "id": "CVE-2026-14483",
+      "year": 2026,
+      "severity": "critical",
+      "name": "Realtyna Organic IDX/WPL <= 5.2.0 - Unauthenticated Arbitrary File Upload",
+      "tags": [
+        "cve",
+        "cve2026",
+        "wordpress",
+        "wp-plugin",
+        "wpl",
+        "realtyna",
+        "file-upload",
+        "unauth",
+        "intrusive"
+      ],
+      "template": "http/cves/2026/CVE-2026-14483.yaml"
+    },
+    {
+      "id": "CVE-2026-14894",
+      "year": 2026,
+      "severity": "critical",
+      "name": "WordPress Super Forms <= 6.3.313 - Arbitrary File Upload",
+      "tags": [
+        "cve",
+        "cve2026",
+        "wordpress",
+        "wp-plugin",
+        "wp",
+        "file-upload",
+        "rce",
+        "intrusive",
+        "vkev"
+      ],
+      "template": "http/cves/2026/CVE-2026-14894.yaml"
+    },
+    {
+      "id": "CVE-2026-1492",
+      "year": 2026,
+      "severity": "critical",
+      "name": "WordPress User Registration & Membership <= 5.1.2 - Unauthenticated Privilege Escalation",
+      "tags": [
+        "cve",
+        "cve2026",
+        "wordpress",
+        "wp-plugin",
+        "user-registration",
+        "privilege-escalation",
+        "vkev"
+      ],
+      "template": "http/cves/2026/CVE-2026-1492.yaml"
+    },
+    {
+      "id": "CVE-2026-15733",
+      "year": 2026,
+      "severity": "critical",
+      "name": "WGDashboard <= 4.3.2 - Authenticated OS Command Injection /etc/passwd Read",
+      "tags": [
+        "cve",
+        "cve2026",
+        "wgdashboard",
+        "rce",
+        "cmdi",
+        "authenticated",
+        "intrusive"
+      ],
+      "template": "http/cves/2026/CVE-2026-15733.yaml"
+    },
+    {
+      "id": "CVE-2026-1581",
+      "year": 2026,
+      "severity": "critical",
+      "name": "wpForo Forum <= 2.4.14 - SQL Injection",
+      "tags": [
+        "cve",
+        "cve2026",
+        "wordpress",
+        "wp",
+        "wp-plugin",
+        "sqli",
+        "wpforo",
+        "unauth",
+        "vkev"
+      ],
+      "template": "http/cves/2026/CVE-2026-1581.yaml"
+    },
+    {
+      "id": "CVE-2026-15826",
+      "year": 2026,
+      "severity": "critical",
+      "name": "User Profile Builder 3.16.4 - Unauthenticated Authentication Bypass",
+      "tags": [
+        "cve",
+        "cve2026",
+        "wordpress",
+        "wp-plugin",
+        "wp",
+        "profile-builder",
+        "auth-bypass",
+        "unauth",
+        "intrusive",
+        "vkev"
+      ],
+      "template": "http/cves/2026/CVE-2026-15826.yaml"
+    },
+    {
+      "id": "CVE-2026-18072",
+      "year": 2026,
+      "severity": "critical",
+      "name": "Advanced Responsive Video Embedder 10.8.7/10.8.8 - Hardcoded Backdoor Authentication Bypass",
+      "tags": [
+        "cve",
+        "cve2026",
+        "wordpress",
+        "wp-plugin",
+        "wp",
+        "backdoor",
+        "authbypass",
+        "unauth",
+        "arve"
+      ],
+      "template": "http/cves/2026/CVE-2026-18072.yaml"
+    },
+    {
+      "id": "CVE-2026-1830",
+      "year": 2026,
+      "severity": "critical",
+      "name": "Quick Playground <= 1.3.1 - Missing Authorization to Unauthenticated Arbitrary File Upload",
+      "tags": [
+        "cve",
+        "cve2026",
+        "wordpress",
+        "wp",
+        "wp-plugin",
+        "quick-playground",
+        "unauth",
+        "rce",
+        "file-upload",
+        "intrusive"
+      ],
+      "template": "http/cves/2026/CVE-2026-1830.yaml"
+    },
+    {
+      "id": "CVE-2026-18577",
+      "year": 2026,
+      "severity": "critical",
+      "name": "N-able N-central < 2026.3.1.10 - Authentication Bypass",
+      "tags": [
+        "cve",
+        "cve2026",
+        "n-able",
+        "ncentral",
+        "auth-bypass",
+        "kev",
+        "passive",
+        "vkev"
+      ],
+      "template": "http/cves/2026/CVE-2026-18577.yaml"
+    },
+    {
+      "id": "CVE-2026-18963",
+      "year": 2026,
+      "severity": "critical",
+      "name": "Keycloak < 26.7.2 - Unauthenticated Account Takeover via Reset-Credentials Bypass",
+      "tags": [
+        "cve",
+        "cve2026",
+        "keycloak",
+        "auth-bypass",
+        "account-takeover",
+        "critical",
+        "vkev"
+      ],
+      "template": "http/cves/2026/CVE-2026-18963.yaml"
+    },
+    {
+      "id": "CVE-2026-19092",
+      "year": 2026,
+      "severity": "critical",
+      "name": "Tutor LMS < 4.0.6 - Unauthenticated Arbitrary PHP Function Invocation",
+      "tags": [
+        "cve",
+        "cve2026",
+        "wordpress",
+        "wp",
+        "wp-plugin",
+        "tutor-lms",
+        "rce",
+        "unauth"
+      ],
+      "template": "http/cves/2026/CVE-2026-19092.yaml"
+    },
+    {
+      "id": "CVE-2026-19478",
+      "year": 2026,
+      "severity": "critical",
+      "name": "GitLab CE/EE - GraphQL @gl_introduced Arbitrary Method Invocation",
+      "tags": [
+        "cve",
+        "cve2026",
+        "gitlab",
+        "graphql",
+        "code-injection",
+        "unauth",
+        "vkev"
+      ],
+      "template": "http/cves/2026/CVE-2026-19478.yaml"
+    },
+    {
+      "id": "CVE-2026-19598",
+      "year": 2026,
+      "severity": "critical",
+      "name": "Pods <= 3.3.9 - Unauthenticated Privilege Escalation via pods_admin AJAX Router",
+      "tags": [
+        "cve",
+        "cve2026",
+        "wordpress",
+        "wp-plugin",
+        "pods",
+        "privesc",
+        "unauth",
+        "intrusive",
+        "vkev"
+      ],
+      "template": "http/cves/2026/CVE-2026-19598.yaml"
+    },
+    {
+      "id": "CVE-2026-19632",
+      "year": 2026,
+      "severity": "critical",
+      "name": "TranslatePress <= 3.3.1 - Unauthenticated Account Takeover",
+      "tags": [
+        "cve",
+        "cve2026",
+        "wordpress",
+        "wp-plugin",
+        "translatepress",
+        "account-takeover",
+        "intrusive",
+        "vkev"
+      ],
+      "template": "http/cves/2026/CVE-2026-19632.yaml"
+    },
+    {
+      "id": "CVE-2026-19900",
+      "year": 2026,
+      "severity": "critical",
+      "name": "LB-LINK Routers - Unauthenticated Command Injection",
+      "tags": [
+        "cve",
+        "cve2026",
+        "lb-link",
+        "router",
+        "rce",
+        "iot",
+        "unauth",
+        "cmdi"
+      ],
+      "template": "http/cves/2026/CVE-2026-19900.yaml"
+    },
+    {
+      "id": "CVE-2026-20079",
+      "year": 2026,
+      "severity": "critical",
+      "name": "Cisco Secure Firewall Management Center - Authentication Bypass",
+      "tags": [
+        "cve",
+        "cve2026",
+        "cisco",
+        "fmc",
+        "auth-bypass",
+        "rce",
+        "unauth",
+        "kev",
+        "vkev"
+      ],
+      "template": "http/cves/2026/CVE-2026-20079.yaml"
+    },
+    {
+      "id": "CVE-2026-20253",
+      "year": 2026,
+      "severity": "critical",
+      "name": "Splunk Enterprise & Cloud Platform - Unrestricted File Upload",
+      "tags": [
+        "cve",
+        "cve2026",
+        "splunk",
+        "postgres",
+        "backup",
+        "vkev",
+        "kev"
+      ],
+      "template": "http/cves/2026/CVE-2026-20253.yaml"
+    },
+    {
+      "id": "CVE-2026-20896",
+      "year": 2026,
+      "severity": "critical",
+      "name": "Gitea Docker Image <= 1.26.2 - Reverse Proxy Header Authentication Bypass",
+      "tags": [
+        "cve",
+        "cve2026",
+        "gitea",
+        "docker",
+        "auth-bypass",
+        "unauth",
+        "vkev"
+      ],
+      "template": "http/cves/2026/CVE-2026-20896.yaml"
+    },
+    {
+      "id": "CVE-2026-2113",
+      "year": 2026,
+      "severity": "critical",
+      "name": "tpadmin <= 1.3.12 - Remote Code Execution",
+      "tags": [
+        "cve",
+        "cve2026",
+        "tpadmin",
+        "rce",
+        "file-upload",
+        "webuploader",
+        "intrusive"
+      ],
+      "template": "http/cves/2026/CVE-2026-2113.yaml"
+    },
+    {
+      "id": "CVE-2026-21445",
+      "year": 2026,
+      "severity": "critical",
+      "name": "Langflow - Broken Access Control",
+      "tags": [
+        "cve",
+        "cve2026",
+        "langflow",
+        "auth-bypass",
+        "unauth",
+        "vkev"
+      ],
+      "template": "http/cves/2026/CVE-2026-21445.yaml"
+    },
+    {
+      "id": "CVE-2026-21643",
+      "year": 2026,
+      "severity": "critical",
+      "name": "Fortinet FortiClientEMS 7.4.4 - SQL Injection",
+      "tags": [
+        "cve",
+        "cve2026",
+        "sqli",
+        "forticlient",
+        "ems",
+        "fortinet",
+        "vkev",
+        "kev"
+      ],
+      "template": "http/cves/2026/CVE-2026-21643.yaml"
+    },
+    {
+      "id": "CVE-2026-21858",
+      "year": 2026,
+      "severity": "critical",
+      "name": "n8n Webhooks - Remote Code Execution",
+      "tags": [
+        "cve",
+        "cve2026",
+        "n8n",
+        "workflow",
+        "rce",
+        "vkev",
+        "vuln"
+      ],
+      "template": "http/cves/2026/CVE-2026-21858.yaml"
+    },
+    {
+      "id": "CVE-2026-21875",
+      "year": 2026,
+      "severity": "critical",
+      "name": "ClipBucket v5 <= 5.5.2 - Unauthenticated Blind SQL Injection",
+      "tags": [
+        "cve",
+        "cve2026",
+        "clipbucket",
+        "sqli",
+        "blind-sqli",
+        "time-based",
+        "unauth"
+      ],
+      "template": "http/cves/2026/CVE-2026-21875.yaml"
+    },
+    {
+      "id": "CVE-2026-21877",
+      "year": 2026,
+      "severity": "critical",
+      "name": "n8n >= 0.123.0 and < 1.121.3 - Remote Code Execution",
+      "tags": [
+        "cve",
+        "cve2026",
+        "n8n",
+        "workflow",
+        "rce",
+        "authenticated",
+        "passive",
+        "vuln"
+      ],
+      "template": "http/cves/2026/CVE-2026-21877.yaml"
+    },
+    {
+      "id": "CVE-2026-21891",
+      "year": 2026,
+      "severity": "critical",
+      "name": "ZimaOS - Authentication Bypass",
+      "tags": [
+        "cve",
+        "cve2026",
+        "zimaos",
+        "auth-bypass",
+        "broken-auth",
+        "vkev"
+      ],
+      "template": "http/cves/2026/CVE-2026-21891.yaml"
+    },
+    {
+      "id": "CVE-2026-22557",
+      "year": 2026,
+      "severity": "critical",
+      "name": "UniFi Network Application - Path Traversal",
+      "tags": [
+        "cve",
+        "cve2026",
+        "unifi",
+        "ubnt",
+        "lfi",
+        "traversal",
+        "unauth"
+      ],
+      "template": "http/cves/2026/CVE-2026-22557.yaml"
+    },
+    {
+      "id": "CVE-2026-22778",
+      "year": 2026,
+      "severity": "critical",
+      "name": "vLLM 0.8.3 - 0.14.0 - Information Disclosure",
+      "tags": [
+        "cve",
+        "cve2026",
+        "vllm",
+        "llm",
+        "ai",
+        "disclosure",
+        "exposure",
+        "intrusive"
+      ],
+      "template": "http/cves/2026/CVE-2026-22778.yaml"
+    },
+    {
+      "id": "CVE-2026-23696",
+      "year": 2026,
+      "severity": "critical",
+      "name": "Windmill < 1.603.3 - SQL Injection",
+      "tags": [
+        "cve",
+        "cve2026",
+        "windmill",
+        "sqli",
+        "authenticated"
+      ],
+      "template": "http/cves/2026/CVE-2026-23696.yaml"
+    },
+    {
+      "id": "CVE-2026-23744",
+      "year": 2026,
+      "severity": "critical",
+      "name": "MCPJam Inspector - Remote Code Execution",
+      "tags": [
+        "cve",
+        "cve2026",
+        "rce",
+        "mcpjam",
+        "oast",
+        "ai",
+        "vkev"
+      ],
+      "template": "http/cves/2026/CVE-2026-23744.yaml"
+    },
+    {
+      "id": "CVE-2026-23760",
+      "year": 2026,
+      "severity": "critical",
+      "name": "SmarterTools SmarterMail - Admin Password Reset",
+      "tags": [
+        "cve",
+        "cve2026",
+        "intrusive",
+        "smartmail",
+        "admin",
+        "auth-bypass",
+        "vkev",
+        "kev",
+        "vuln"
+      ],
+      "template": "http/cves/2026/CVE-2026-23760.yaml"
+    },
+    {
+      "id": "CVE-2026-24207",
+      "year": 2026,
+      "severity": "critical",
+      "name": "NVIDIA Triton Inference Server <= 26.02 - Authentication Bypass",
+      "tags": [
+        "cve",
+        "cve2026",
+        "nvidia",
+        "triton",
+        "auth-bypass",
+        "rce",
+        "ml",
+        "ai"
+      ],
+      "template": "http/cves/2026/CVE-2026-24207.yaml"
+    },
+    {
+      "id": "CVE-2026-24423",
+      "year": 2026,
+      "severity": "critical",
+      "name": "SmarterMail - Remote Code Execution",
+      "tags": [
+        "cve",
+        "cve2026",
+        "smartermail",
+        "rce",
+        "oast",
+        "kev",
+        "vkev"
+      ],
+      "template": "http/cves/2026/CVE-2026-24423.yaml"
+    },
+    {
+      "id": "CVE-2026-25512",
+      "year": 2026,
+      "severity": "critical",
+      "name": "Group-Office < 26.0.5 - Remote Code Execution",
+      "tags": [
+        "cve",
+        "cve2026",
+        "groupoffice",
+        "rce",
+        "authenticated",
+        "oast"
+      ],
+      "template": "http/cves/2026/CVE-2026-25512.yaml"
+    },
+    {
+      "id": "CVE-2026-25555",
+      "year": 2026,
+      "severity": "critical",
+      "name": "OpenBullet2 <= 0.3.2 - Authentication Bypass",
+      "tags": [
+        "cve",
+        "cve2026",
+        "openbullet2",
+        "auth-bypass",
+        "unauth"
+      ],
+      "template": "http/cves/2026/CVE-2026-25555.yaml"
+    },
+    {
+      "id": "CVE-2026-25895",
+      "year": 2026,
+      "severity": "critical",
+      "name": "FUXA <= 1.2.9 - Unauthenticated Path Traversal to Arbitrary File Write",
+      "tags": [
+        "cve",
+        "cve2026",
+        "fuxa",
+        "scada",
+        "path-traversal",
+        "file-upload",
+        "rce",
+        "unauth",
+        "vkev"
+      ],
+      "template": "http/cves/2026/CVE-2026-25895.yaml"
+    },
+    {
+      "id": "CVE-2026-26190",
+      "year": 2026,
+      "severity": "critical",
+      "name": "Milvus - Unauthenticated Metrics API Access",
+      "tags": [
+        "cve",
+        "cve2026",
+        "milvus",
+        "auth-bypass",
+        "unauth",
+        "vkev"
+      ],
+      "template": "http/cves/2026/CVE-2026-26190.yaml"
+    },
+    {
+      "id": "CVE-2026-26216",
+      "year": 2026,
+      "severity": "critical",
+      "name": "Crawl4AI < 0.8.0 - Unauthenticated Remote Code Execution via Hooks Parameter",
+      "tags": [
+        "cve",
+        "cve2026",
+        "crawl4ai",
+        "rce",
+        "python"
+      ],
+      "template": "http/cves/2026/CVE-2026-26216.yaml"
+    },
+    {
+      "id": "CVE-2026-26217",
+      "year": 2026,
+      "severity": "critical",
+      "name": "Crawl4AI < 0.8.0 - Local File Inclusion",
+      "tags": [
+        "cve",
+        "cve2026",
+        "crawl4ai",
+        "lfi",
+        "file-read"
+      ],
+      "template": "http/cves/2026/CVE-2026-26217.yaml"
+    },
+    {
+      "id": "CVE-2026-26980",
+      "year": 2026,
+      "severity": "critical",
+      "name": "Ghost CMS Content API - SQL Injection",
+      "tags": [
+        "cve",
+        "cve2026",
+        "ghost",
+        "ghostcms",
+        "sqli",
+        "vuln",
+        "vkev"
+      ],
+      "template": "http/cves/2026/CVE-2026-26980.yaml"
+    },
+    {
+      "id": "CVE-2026-2699",
+      "year": 2026,
+      "severity": "critical",
+      "name": "Progress ShareFile Storage Zones Controller - Authentication Bypass",
+      "tags": [
+        "cve",
+        "cve2026",
+        "progress",
+        "sharefile",
+        "auth-bypass",
+        "vkev"
+      ],
+      "template": "http/cves/2026/CVE-2026-2699.yaml"
+    },
+    {
+      "id": "CVE-2026-27174",
+      "year": 2026,
+      "severity": "critical",
+      "name": "MajorDoMo - Unauthenticated RCE",
+      "tags": [
+        "cve",
+        "cve2026",
+        "rce",
+        "majordomo",
+        "php",
+        "unauth",
+        "vkev"
+      ],
+      "template": "http/cves/2026/CVE-2026-27174.yaml"
+    },
+    {
+      "id": "CVE-2026-27542",
+      "year": 2026,
+      "severity": "critical",
+      "name": "WooCommerce Wholesale Lead Capture <= 2.0.3.1 - Unauthenticated Privilege Escalation",
+      "tags": [
+        "cve",
+        "cve2026",
+        "wp",
+        "wordpress",
+        "woocommerce",
+        "wholesale",
+        "privesc",
+        "unauth",
+        "vkev",
+        "vuln"
+      ],
+      "template": "http/cves/2026/CVE-2026-27542.yaml"
+    },
+    {
+      "id": "CVE-2026-27944",
+      "year": 2026,
+      "severity": "critical",
+      "name": "Nginx UI < 2.3.3 - Information Disclosure",
+      "tags": [
+        "cve",
+        "cve2026",
+        "nginx-ui",
+        "unauth",
+        "exposure",
+        "vkev"
+      ],
+      "template": "http/cves/2026/CVE-2026-27944.yaml"
+    },
+    {
+      "id": "CVE-2026-27960",
+      "year": 2026,
+      "severity": "critical",
+      "name": "OpenCTI < 6.9.13 - Authentication Bypass via User Impersonation",
+      "tags": [
+        "cve",
+        "cve2026",
+        "opencti",
+        "auth-bypass",
+        "unauth",
+        "vkev"
+      ],
+      "template": "http/cves/2026/CVE-2026-27960.yaml"
+    },
+    {
+      "id": "CVE-2026-27971",
+      "year": 2026,
+      "severity": "critical",
+      "name": "Qwik - Unauthenticated RCE via server$ Deserialization",
+      "tags": [
+        "cve",
+        "cve2026",
+        "qwik",
+        "rce",
+        "deserialization",
+        "vkev"
+      ],
+      "template": "http/cves/2026/CVE-2026-27971.yaml"
+    },
+    {
+      "id": "CVE-2026-28409",
+      "year": 2026,
+      "severity": "critical",
+      "name": "WeGIA <= 3.6.4 - Remote Code Execution",
+      "tags": [
+        "cve",
+        "cve2026",
+        "wegia",
+        "rce",
+        "vkev"
+      ],
+      "template": "http/cves/2026/CVE-2026-28409.yaml"
+    },
+    {
+      "id": "CVE-2026-28411",
+      "year": 2026,
+      "severity": "critical",
+      "name": "WeGIA < 3.6.5 - Unauthenticated Authentication Bypass via extract()",
+      "tags": [
+        "cve",
+        "cve2026",
+        "wegia",
+        "auth-bypass",
+        "extract",
+        "unauth"
+      ],
+      "template": "http/cves/2026/CVE-2026-28411.yaml"
+    },
+    {
+      "id": "CVE-2026-28496",
+      "year": 2026,
+      "severity": "critical",
+      "name": "FOSSBilling - Server-Side Template Injection",
+      "tags": [
+        "cve",
+        "cve2026",
+        "ssti",
+        "rce",
+        "sqli",
+        "fossbilling",
+        "vkev"
+      ],
+      "template": "http/cves/2026/CVE-2026-28496.yaml"
+    },
+    {
+      "id": "CVE-2026-29014",
+      "year": 2026,
+      "severity": "critical",
+      "name": "MetInfo CMS <= 8.1 - Remote Code Execution",
+      "tags": [
+        "cve",
+        "cve2026",
+        "metinfo",
+        "rce",
+        "php",
+        "vkev"
+      ],
+      "template": "http/cves/2026/CVE-2026-29014.yaml"
+    },
+    {
+      "id": "CVE-2026-29058",
+      "year": 2026,
+      "severity": "critical",
+      "name": "WWBN AVideo Encoder < 7.0 - Unauthenticated OS Command Injection",
+      "tags": [
+        "cve",
+        "cve2026",
+        "avideo",
+        "encoder",
+        "rce",
+        "oast",
+        "unauth",
+        "intrusive"
+      ],
+      "template": "http/cves/2026/CVE-2026-29058.yaml"
+    },
+    {
+      "id": "CVE-2026-29059",
+      "year": 2026,
+      "severity": "critical",
+      "name": "Windmill/Nextcloud Flow < 1.603.3 - Unauthenticated Path Traversal",
+      "tags": [
+        "cve",
+        "cve2026",
+        "windmill",
+        "nextcloud",
+        "lfi",
+        "unauth",
+        "vkev"
+      ],
+      "template": "http/cves/2026/CVE-2026-29059.yaml"
+    },
+    {
+      "id": "CVE-2026-3055",
+      "year": 2026,
+      "severity": "critical",
+      "name": "Citrix NetScaler SAML IDP - Memory Overread",
+      "tags": [
+        "cve",
+        "cve2026",
+        "netscaler",
+        "citrix",
+        "exposure",
+        "kev",
+        "vkev",
+        "vuln"
+      ],
+      "template": "http/cves/2026/CVE-2026-3055.yaml"
+    },
+    {
+      "id": "CVE-2026-30849",
+      "year": 2026,
+      "severity": "critical",
+      "name": "MantisBT < 2.28.1 - SOAP API Authentication Bypass",
+      "tags": [
+        "cve",
+        "cve2026",
+        "mantisbt",
+        "soap",
+        "auth-bypass",
+        "type-confusion",
+        "mysql",
+        "unauth"
+      ],
+      "template": "http/cves/2026/CVE-2026-30849.yaml"
+    },
+    {
+      "id": "CVE-2026-30965",
+      "year": 2026,
+      "severity": "critical",
+      "name": "Parse Server < 8.6.21 / 9.x < 9.5.2 - Session Token Exfiltration",
+      "tags": [
+        "cve",
+        "cve2026",
+        "parse",
+        "parse-server",
+        "session-hijack",
+        "auth-bypass"
+      ],
+      "template": "http/cves/2026/CVE-2026-30965.yaml"
+    },
+    {
+      "id": "CVE-2026-31816",
+      "year": 2026,
+      "severity": "critical",
+      "name": "Budibase - Authentication Bypass",
+      "tags": [
+        "cve",
+        "cve2026",
+        "budibase",
+        "auth-bypass",
+        "vuln",
+        "unauthenticated",
+        "vkev"
+      ],
+      "template": "http/cves/2026/CVE-2026-31816.yaml"
+    },
+    {
+      "id": "CVE-2026-32475",
+      "year": 2026,
+      "severity": "critical",
+      "name": "Elementor Pro <=4.2.1 - Unauthenticated Arbitrary File Upload via Form Handler",
+      "tags": [
+        "cve",
+        "cve2026",
+        "elementor",
+        "elementor-pro",
+        "wordpress",
+        "wp-plugin",
+        "file-upload",
+        "unauth",
+        "rce",
+        "intrusive",
+        "vkev",
+        "vuln"
+      ],
+      "template": "http/cves/2026/CVE-2026-32475.yaml"
+    },
+    {
+      "id": "CVE-2026-3296",
+      "year": 2026,
+      "severity": "critical",
+      "name": "Everest Forms WordPress Plugin <= 3.4.3 - PHP Object Injection",
+      "tags": [
+        "cve",
+        "cve2026",
+        "wordpress",
+        "wp",
+        "wp-plugin",
+        "everest-forms",
+        "php-object-injection",
+        "vkev",
+        "vuln",
+        "passive"
+      ],
+      "template": "http/cves/2026/CVE-2026-3296.yaml"
+    },
+    {
+      "id": "CVE-2026-3300",
+      "year": 2026,
+      "severity": "critical",
+      "name": "Everest Forms Pro <= 1.9.12 - Unauthenticated RCE via Calculation Formula Injection",
+      "tags": [
+        "cve",
+        "cve2026",
+        "wordpress",
+        "wp-plugin",
+        "everest-forms",
+        "rce",
+        "unauth",
+        "vkev"
+      ],
+      "template": "http/cves/2026/CVE-2026-3300.yaml"
+    },
+    {
+      "id": "CVE-2026-33017",
+      "year": 2026,
+      "severity": "critical",
+      "name": "Langflow < 1.9.0 - Remote Code Execution",
+      "tags": [
+        "cve",
+        "cve2026",
+        "langflow",
+        "rce",
+        "ai",
+        "passive",
+        "kev",
+        "vkev"
+      ],
+      "template": "http/cves/2026/CVE-2026-33017.yaml"
+    },
+    {
+      "id": "CVE-2026-33032",
+      "year": 2026,
+      "severity": "critical",
+      "name": "Nginx UI - Broken Access Control",
+      "tags": [
+        "cve",
+        "cve2026",
+        "nginx-ui",
+        "mcp",
+        "unauth",
+        "misconfig",
+        "vkev"
+      ],
+      "template": "http/cves/2026/CVE-2026-33032.yaml"
+    },
+    {
+      "id": "CVE-2026-33057",
+      "year": 2026,
+      "severity": "critical",
+      "name": "Mesop AI Sandbox <= 1.2.2 - Remote Code Execution",
+      "tags": [
+        "cve",
+        "cve2026",
+        "mesop",
+        "rce",
+        "oss",
+        "vkev"
+      ],
+      "template": "http/cves/2026/CVE-2026-33057.yaml"
+    },
+    {
+      "id": "CVE-2026-33340",
+      "year": 2026,
+      "severity": "critical",
+      "name": "LoLLMs WEBUI - Server-Side Request Forgery",
+      "tags": [
+        "cve",
+        "cve2026",
+        "lollms",
+        "ssrf"
+      ],
+      "template": "http/cves/2026/CVE-2026-33340.yaml"
+    },
+    {
+      "id": "CVE-2026-33439",
+      "year": 2026,
+      "severity": "critical",
+      "name": "OpenAM <= 16.0.5 - Pre-Auth RCE via jato.clientSession Deserialization",
+      "tags": [
+        "cve",
+        "cve2026",
+        "openam",
+        "deserialization",
+        "rce",
+        "jato",
+        "oast",
+        "oob"
+      ],
+      "template": "http/cves/2026/CVE-2026-33439.yaml"
+    },
+    {
+      "id": "CVE-2026-33478",
+      "year": 2026,
+      "severity": "critical",
+      "name": "AVideo <= 26.0 - WWBN AVideo - Remote Code Execution",
+      "tags": [
+        "cve",
+        "cve2026",
+        "avideo",
+        "clonesite",
+        "unauth",
+        "oss",
+        "vkev"
+      ],
+      "template": "http/cves/2026/CVE-2026-33478.yaml"
+    },
+    {
+      "id": "CVE-2026-34156",
+      "year": 2026,
+      "severity": "critical",
+      "name": "NocoBase - VM Sandbox Escape to Remote Code Execution",
+      "tags": [
+        "cve",
+        "cve2026",
+        "nocobase",
+        "rce",
+        "sandbox-escape",
+        "workflow",
+        "vm-escape",
+        "authenticated",
+        "vuln"
+      ],
+      "template": "http/cves/2026/CVE-2026-34156.yaml"
+    },
+    {
+      "id": "CVE-2026-34197",
+      "year": 2026,
+      "severity": "critical",
+      "name": "Apache ActiveMQ - Remote Code Execution",
+      "tags": [
+        "cve",
+        "cve2026",
+        "activemq",
+        "jolokia",
+        "rce",
+        "oast",
+        "java",
+        "oob",
+        "kev",
+        "vkev"
+      ],
+      "template": "http/cves/2026/CVE-2026-34197.yaml"
+    },
+    {
+      "id": "CVE-2026-34234",
+      "year": 2026,
+      "severity": "critical",
+      "name": "CtrlPanel <= 1.1.1 - Remote Code Execution",
+      "tags": [
+        "cve",
+        "cve2026",
+        "ctrlpanel",
+        "rce",
+        "oast",
+        "vkev"
+      ],
+      "template": "http/cves/2026/CVE-2026-34234.yaml"
+    },
+    {
+      "id": "CVE-2026-34413",
+      "year": 2026,
+      "severity": "critical",
+      "name": "Xerte Online Toolkits <= 3.15 - Remote Code Execution",
+      "tags": [
+        "cve",
+        "cve2026",
+        "xerte",
+        "elfinder",
+        "rce",
+        "unauth",
+        "intrusive",
+        "file-upload"
+      ],
+      "template": "http/cves/2026/CVE-2026-34413.yaml"
+    },
+    {
+      "id": "CVE-2026-34486",
+      "year": 2026,
+      "severity": "critical",
+      "name": "Apache Tomcat Tribes EncryptInterceptor Bypass - Remote Code Execution",
+      "tags": [
+        "cve",
+        "cve2026",
+        "network",
+        "apache",
+        "tomcat",
+        "rce",
+        "deserialization",
+        "oast",
+        "oob",
+        "vkev",
+        "kev"
+      ],
+      "template": "http/cves/2026/CVE-2026-34486.yaml"
+    },
+    {
+      "id": "CVE-2026-34908",
+      "year": 2026,
+      "severity": "critical",
+      "name": "UniFi OS - Authentication Bypass via Path Traversal (..%2f)",
+      "tags": [
+        "cve",
+        "cve2026",
+        "unifi",
+        "ubiquiti",
+        "auth-bypass",
+        "traversal",
+        "kev",
+        "unauth",
+        "vkev"
+      ],
+      "template": "http/cves/2026/CVE-2026-34908.yaml"
+    },
+    {
+      "id": "CVE-2026-34910",
+      "year": 2026,
+      "severity": "critical",
+      "name": "UniFi OS Server - Command Injection",
+      "tags": [
+        "cve",
+        "cve2026",
+        "unifi",
+        "rce",
+        "vkev",
+        "kev"
+      ],
+      "template": "http/cves/2026/CVE-2026-34910.yaml"
+    },
+    {
+      "id": "CVE-2026-34976",
+      "year": 2026,
+      "severity": "critical",
+      "name": "Dgraph <=v25.3.0 - Admin Mutation Missing Authorization",
+      "tags": [
+        "cve",
+        "cve2026",
+        "dgraph",
+        "auth-bypass",
+        "ssrf"
+      ],
+      "template": "http/cves/2026/CVE-2026-34976.yaml"
+    },
+    {
+      "id": "CVE-2026-35273",
+      "year": 2026,
+      "severity": "critical",
+      "name": "Oracle PeopleSoft PeopleTools PSEMHUB - Pre-Auth Java Deserialization RCE",
+      "tags": [
+        "cve",
+        "cve2026",
+        "oracle",
+        "peoplesoft",
+        "deserialization",
+        "rce",
+        "kev",
+        "oast",
+        "vkev"
+      ],
+      "template": "http/cves/2026/CVE-2026-35273.yaml"
+    },
+    {
+      "id": "CVE-2026-3584",
+      "year": 2026,
+      "severity": "critical",
+      "name": "WordPress Kali Forms <= 2.4.9 - Remote Code Execution",
+      "tags": [
+        "cve",
+        "cve2026",
+        "wordpress",
+        "wp-plugin",
+        "kali-forms",
+        "rce",
+        "unauth",
+        "vkev"
+      ],
+      "template": "http/cves/2026/CVE-2026-3584.yaml"
+    },
+    {
+      "id": "CVE-2026-38360",
+      "year": 2026,
+      "severity": "critical",
+      "name": "dash-uploader 0.1.0 - 0.7.0a2 - Unauthenticated Arbitrary File Write via Path Traversal",
+      "tags": [
+        "cve",
+        "cve2026",
+        "dash-uploader",
+        "path-traversal",
+        "file-write",
+        "unauth",
+        "python"
+      ],
+      "template": "http/cves/2026/CVE-2026-38360.yaml"
+    },
+    {
+      "id": "CVE-2026-3844",
+      "year": 2026,
+      "severity": "critical",
+      "name": "Breeze <= 2.4.4 - Arbitrary File Upload",
+      "tags": [
+        "cve",
+        "cve2026",
+        "wordpress",
+        "wp-plugin",
+        "wp",
+        "breeze",
+        "file-upload",
+        "rce",
+        "vkev"
+      ],
+      "template": "http/cves/2026/CVE-2026-3844.yaml"
+    },
+    {
+      "id": "CVE-2026-3891",
+      "year": 2026,
+      "severity": "critical",
+      "name": "Pix for WooCommerce <= 1.5.0 - Unauthenticated Arbitrary File Upload",
+      "tags": [
+        "cve",
+        "cve2026",
+        "wordpress",
+        "wp",
+        "wp-plugin",
+        "woocommerce",
+        "file-upload",
+        "unauth",
+        "intrusive",
+        "rce"
+      ],
+      "template": "http/cves/2026/CVE-2026-3891.yaml"
+    },
+    {
+      "id": "CVE-2026-39339",
+      "year": 2026,
+      "severity": "critical",
+      "name": "ChurchCRM - API Authentication Bypass via URL Injection",
+      "tags": [
+        "cve",
+        "cve2026",
+        "churchcrm",
+        "auth-bypass"
+      ],
+      "template": "http/cves/2026/CVE-2026-39339.yaml"
+    },
+    {
+      "id": "CVE-2026-39808",
+      "year": 2026,
+      "severity": "critical",
+      "name": "Fortinet FortiSandbox - Command Injection",
+      "tags": [
+        "cve",
+        "cve2026",
+        "fortisandbox",
+        "fortinet",
+        "rce",
+        "intrusive",
+        "file-upload",
+        "vkev",
+        "kev"
+      ],
+      "template": "http/cves/2026/CVE-2026-39808.yaml"
+    },
+    {
+      "id": "CVE-2026-40280",
+      "year": 2026,
+      "severity": "critical",
+      "name": "Gotenberg <= 8.30.1 - Server Side Request Forgery",
+      "tags": [
+        "cve",
+        "cve2026",
+        "gotenberg",
+        "ssrf",
+        "downloadfrom",
+        "oast"
+      ],
+      "template": "http/cves/2026/CVE-2026-40280.yaml"
+    },
+    {
+      "id": "CVE-2026-40281",
+      "year": 2026,
+      "severity": "critical",
+      "name": "Gotenberg <= 8.30.1 - Remote Code Execution",
+      "tags": [
+        "cve",
+        "cve2026",
+        "gotenberg",
+        "exiftool",
+        "rce",
+        "unauth"
+      ],
+      "template": "http/cves/2026/CVE-2026-40281.yaml"
+    },
+    {
+      "id": "CVE-2026-40887",
+      "year": 2026,
+      "severity": "critical",
+      "name": "Vendure Core - SQL Injection",
+      "tags": [
+        "cve",
+        "cve2026",
+        "vendure",
+        "sqli",
+        "unauthenticated"
+      ],
+      "template": "http/cves/2026/CVE-2026-40887.yaml"
+    },
+    {
+      "id": "CVE-2026-41042",
+      "year": 2026,
+      "severity": "critical",
+      "name": "Apache Gravitino < 1.2.1 - Unauthenticated Remote Code Execution",
+      "tags": [
+        "cve",
+        "cve2026",
+        "apache",
+        "gravitino",
+        "rce",
+        "unauth",
+        "oast",
+        "h2",
+        "jdbc"
+      ],
+      "template": "http/cves/2026/CVE-2026-41042.yaml"
+    },
+    {
+      "id": "CVE-2026-41176",
+      "year": 2026,
+      "severity": "critical",
+      "name": "Rclone RC - Broken Access Control",
+      "tags": [
+        "cve",
+        "cve2026",
+        "rclone",
+        "auth-bypass",
+        "rce",
+        "unauth",
+        "vkev"
+      ],
+      "template": "http/cves/2026/CVE-2026-41176.yaml"
+    },
+    {
+      "id": "CVE-2026-41179",
+      "year": 2026,
+      "severity": "critical",
+      "name": "RClone RC - Command Injection",
+      "tags": [
+        "cve",
+        "cve2026",
+        "rce",
+        "rclone",
+        "webdav",
+        "oast",
+        "unauth"
+      ],
+      "template": "http/cves/2026/CVE-2026-41179.yaml"
+    },
+    {
+      "id": "CVE-2026-41452",
+      "year": 2026,
+      "severity": "critical",
+      "name": "Krayin CRM < 2.2.1 - Installer Authentication Bypass",
+      "tags": [
+        "cve",
+        "cve2026",
+        "krayin",
+        "laravel",
+        "php",
+        "installer",
+        "auth-bypass"
+      ],
+      "template": "http/cves/2026/CVE-2026-41452.yaml"
+    },
+    {
+      "id": "CVE-2026-41492",
+      "year": 2026,
+      "severity": "critical",
+      "name": "Dgraph <= 25.3.2 - Admin Token Disclosure",
+      "tags": [
+        "cve",
+        "cve2026",
+        "dgraph",
+        "exposure",
+        "token"
+      ],
+      "template": "http/cves/2026/CVE-2026-41492.yaml"
+    },
+    {
+      "id": "CVE-2026-41679",
+      "year": 2026,
+      "severity": "critical",
+      "name": "Paperclip - Remote Code Execution",
+      "tags": [
+        "cve",
+        "cve2026",
+        "paperclip",
+        "paperclipai",
+        "rce",
+        "unauth",
+        "oast",
+        "intrusive",
+        "vuln",
+        "vkev"
+      ],
+      "template": "http/cves/2026/CVE-2026-41679.yaml"
+    },
+    {
+      "id": "CVE-2026-41940",
+      "year": 2026,
+      "severity": "critical",
+      "name": "cPanel & WHM - Authentication Bypass via Session-File CRLF Injection",
+      "tags": [
+        "cve",
+        "cve2026",
+        "cpanel",
+        "whm",
+        "auth-bypass",
+        "crlf",
+        "vkev",
+        "kev"
+      ],
+      "template": "http/cves/2026/CVE-2026-41940.yaml"
+    },
+    {
+      "id": "CVE-2026-41948",
+      "year": 2026,
+      "severity": "critical",
+      "name": "Dify <=1.14.1 - Unauthenticated Plugin Daemon Path Traversal",
+      "tags": [
+        "cve",
+        "cve2026",
+        "dify",
+        "langgenius",
+        "path-traversal",
+        "unauth",
+        "ssrf",
+        "vkev"
+      ],
+      "template": "http/cves/2026/CVE-2026-41948.yaml"
+    },
+    {
+      "id": "CVE-2026-42208",
+      "year": 2026,
+      "severity": "critical",
+      "name": "LiteLLM - SQL Injection",
+      "tags": [
+        "cve",
+        "cve2026",
+        "litellm",
+        "sqli",
+        "unauthenticated",
+        "kev",
+        "vkev"
+      ],
+      "template": "http/cves/2026/CVE-2026-42208.yaml"
+    },
+    {
+      "id": "CVE-2026-42271",
+      "year": 2026,
+      "severity": "critical",
+      "name": "LiteLLM - Command Injection",
+      "tags": [
+        "cve",
+        "cve2026",
+        "litellm",
+        "rce",
+        "command-injection",
+        "mcp",
+        "starlette",
+        "kev",
+        "vkev"
+      ],
+      "template": "http/cves/2026/CVE-2026-42271.yaml"
+    },
+    {
+      "id": "CVE-2026-42281",
+      "year": 2026,
+      "severity": "critical",
+      "name": "MagicMirror <= 2.35.0 - Server-Side Request Forgery",
+      "tags": [
+        "cve",
+        "cve2026",
+        "magicmirror",
+        "ssrf",
+        "unauth",
+        "oast",
+        "oob"
+      ],
+      "template": "http/cves/2026/CVE-2026-42281.yaml"
+    },
+    {
+      "id": "CVE-2026-42569",
+      "year": 2026,
+      "severity": "critical",
+      "name": "phpVMS < 7.0.6 - Legacy Importer Authorization Bypass",
+      "tags": [
+        "cve",
+        "cve2026",
+        "phpvms",
+        "auth-bypass",
+        "unauth"
+      ],
+      "template": "http/cves/2026/CVE-2026-42569.yaml"
+    },
+    {
+      "id": "CVE-2026-4257",
+      "year": 2026,
+      "severity": "critical",
+      "name": "WordPress Contact Form by Supsystic - Server-Side Template Injection",
+      "tags": [
+        "cve",
+        "cve2026",
+        "wordpress",
+        "wp-plugin",
+        "contact-form-by-supsystic",
+        "ssti",
+        "rce",
+        "twig",
+        "unauth"
+      ],
+      "template": "http/cves/2026/CVE-2026-4257.yaml"
+    },
+    {
+      "id": "CVE-2026-42589",
+      "year": 2026,
+      "severity": "critical",
+      "name": "Gotenberg - Command Injection",
+      "tags": [
+        "cve",
+        "cve2026",
+        "gotenberg",
+        "exiftool",
+        "rce",
+        "unauth",
+        "vkev"
+      ],
+      "template": "http/cves/2026/CVE-2026-42589.yaml"
+    },
+    {
+      "id": "CVE-2026-42596",
+      "year": 2026,
+      "severity": "critical",
+      "name": "Gotenberg < 8.31.0 - Server-Side Request Forgery",
+      "tags": [
+        "cve",
+        "cve2026",
+        "gotenberg",
+        "ssrf"
+      ],
+      "template": "http/cves/2026/CVE-2026-42596.yaml"
+    },
+    {
+      "id": "CVE-2026-42647",
+      "year": 2026,
+      "severity": "critical",
+      "name": "JoomSport <= 5.7.7 - SQL Injection",
+      "tags": [
+        "cve",
+        "cve2026",
+        "wp",
+        "wordpress",
+        "wp-plugin",
+        "joomsport",
+        "sqli",
+        "vkev"
+      ],
+      "template": "http/cves/2026/CVE-2026-42647.yaml"
+    },
+    {
+      "id": "CVE-2026-42796",
+      "year": 2026,
+      "severity": "critical",
+      "name": "Arelle < 2.39.10 - Remote Code Execution",
+      "tags": [
+        "cve",
+        "cve2026",
+        "arelle",
+        "rce",
+        "oast",
+        "unauth",
+        "vkev"
+      ],
+      "template": "http/cves/2026/CVE-2026-42796.yaml"
+    },
+    {
+      "id": "CVE-2026-44262",
+      "year": 2026,
+      "severity": "critical",
+      "name": "Scramble Laravel - Remote Code Execution",
+      "tags": [
+        "cve",
+        "cve2026",
+        "laravel",
+        "scramble",
+        "php",
+        "rce"
+      ],
+      "template": "http/cves/2026/CVE-2026-44262.yaml"
+    },
+    {
+      "id": "CVE-2026-44343",
+      "year": 2026,
+      "severity": "critical",
+      "name": "WGDashboard < 4.3.2 - Unauthenticated File Read",
+      "tags": [
+        "cve",
+        "cve2026",
+        "wgdashboard",
+        "lfi",
+        "path-traversal",
+        "file-read",
+        "unauth"
+      ],
+      "template": "http/cves/2026/CVE-2026-44343.yaml"
+    },
+    {
+      "id": "CVE-2026-44551",
+      "year": 2026,
+      "severity": "critical",
+      "name": "Open WebUI 'LDAP Empty Password' - Authentication Bypass",
+      "tags": [
+        "cve",
+        "cve2026",
+        "open-webui",
+        "ldap",
+        "auth-bypass"
+      ],
+      "template": "http/cves/2026/CVE-2026-44551.yaml"
+    },
+    {
+      "id": "CVE-2026-45695",
+      "year": 2026,
+      "severity": "critical",
+      "name": "Kopia Server 0.23.0 - Remote Code Execution",
+      "tags": [
+        "cve",
+        "cve2026",
+        "kopia",
+        "rce",
+        "ssh",
+        "injection",
+        "sftp",
+        "intrusive",
+        "vkev"
+      ],
+      "template": "http/cves/2026/CVE-2026-45695.yaml"
+    },
+    {
+      "id": "CVE-2026-4631",
+      "year": 2026,
+      "severity": "critical",
+      "name": "Cockpit Web Console < 360 - Remote Code Execution",
+      "tags": [
+        "cve",
+        "cve2026",
+        "cockpit",
+        "rce",
+        "unauthenticated",
+        "vkev"
+      ],
+      "template": "http/cves/2026/CVE-2026-4631.yaml"
+    },
+    {
+      "id": "CVE-2026-46339",
+      "year": 2026,
+      "severity": "critical",
+      "name": "9Router <= 0.4.36 - Unauthenticated RCE",
+      "tags": [
+        "cve",
+        "cve2026",
+        "9router",
+        "rce",
+        "mcp",
+        "unauth",
+        "critical"
+      ],
+      "template": "http/cves/2026/CVE-2026-46339.yaml"
+    },
+    {
+      "id": "CVE-2026-46364",
+      "year": 2026,
+      "severity": "critical",
+      "name": "phpMyFAQ <= 4.1.1 - SQL Injection",
+      "tags": [
+        "cve",
+        "cve2026",
+        "sqli",
+        "phpmyfaq"
+      ],
+      "template": "http/cves/2026/CVE-2026-46364.yaml"
+    },
+    {
+      "id": "CVE-2026-46442",
+      "year": 2026,
+      "severity": "critical",
+      "name": "Flowise < 3.1.2 - node-custom-function Unauthorized RCE",
+      "tags": [
+        "cve",
+        "cve2026",
+        "flowise",
+        "cmdi",
+        "rce",
+        "oob",
+        "vkev"
+      ],
+      "template": "http/cves/2026/CVE-2026-46442.yaml"
+    },
+    {
+      "id": "CVE-2026-46670",
+      "year": 2026,
+      "severity": "critical",
+      "name": "YesWiki < 4.6.4 - Unauthenticated SQL Injection",
+      "tags": [
+        "cve",
+        "cve2026",
+        "yeswiki",
+        "sqli",
+        "unauth",
+        "intrusive"
+      ],
+      "template": "http/cves/2026/CVE-2026-46670.yaml"
+    },
+    {
+      "id": "CVE-2026-46725",
+      "year": 2026,
+      "severity": "critical",
+      "name": "TYPO3 ceselector Extension - Insecure Deserialization",
+      "tags": [
+        "cve",
+        "cve2026",
+        "typo3",
+        "deserialization",
+        "rce",
+        "ceselector",
+        "vuln"
+      ],
+      "template": "http/cves/2026/CVE-2026-46725.yaml"
+    },
+    {
+      "id": "CVE-2026-47668",
+      "year": 2026,
+      "severity": "critical",
+      "name": "DbGate - Remote Code Execution via Anonymous JWT",
+      "tags": [
+        "cve",
+        "cve2026",
+        "dbgate",
+        "rce",
+        "oast",
+        "unauth"
+      ],
+      "template": "http/cves/2026/CVE-2026-47668.yaml"
+    },
+    {
+      "id": "CVE-2026-47670",
+      "year": 2026,
+      "severity": "critical",
+      "name": "DbGate - Remote Code Execution via Dynamic Import Bypass",
+      "tags": [
+        "cve",
+        "cve2026",
+        "dbgate",
+        "rce",
+        "vuln",
+        "auth"
+      ],
+      "template": "http/cves/2026/CVE-2026-47670.yaml"
+    },
+    {
+      "id": "CVE-2026-48030",
+      "year": 2026,
+      "severity": "critical",
+      "name": "Pheditor 2.0.1-2.0.3 - OS Command Injection",
+      "tags": [
+        "cve",
+        "cve2026",
+        "rce",
+        "pheditor",
+        "authenticated"
+      ],
+      "template": "http/cves/2026/CVE-2026-48030.yaml"
+    },
+    {
+      "id": "CVE-2026-4810",
+      "year": 2026,
+      "severity": "critical",
+      "name": "Google ADK-Python - Unauthenticated Builder Endpoint",
+      "tags": [
+        "cve",
+        "cve2026",
+        "adk",
+        "google",
+        "rce",
+        "unauth",
+        "code-injection"
+      ],
+      "template": "http/cves/2026/CVE-2026-4810.yaml"
+    },
+    {
+      "id": "CVE-2026-48282",
+      "year": 2026,
+      "severity": "critical",
+      "name": "Adobe ColdFusion - RDS Arbitrary File Write",
+      "tags": [
+        "cve",
+        "cve2026",
+        "rce",
+        "file-upload",
+        "adobe",
+        "coldfusion",
+        "rds",
+        "intrusive",
+        "kev",
+        "vkev"
+      ],
+      "template": "http/cves/2026/CVE-2026-48282.yaml"
+    },
+    {
+      "id": "CVE-2026-48558",
+      "year": 2026,
+      "severity": "critical",
+      "name": "SimpleHelp <=5.5.15 - OIDC JWT Authentication Bypass",
+      "tags": [
+        "cve",
+        "cve2026",
+        "simplehelp",
+        "auth-bypass",
+        "oidc",
+        "jwt",
+        "kev",
+        "vkev",
+        "intrusive",
+        "vuln"
+      ],
+      "template": "http/cves/2026/CVE-2026-48558.yaml"
+    },
+    {
+      "id": "CVE-2026-48611",
+      "year": 2026,
+      "severity": "critical",
+      "name": "phpBB < 3.3.17 - Authentication Bypass",
+      "tags": [
+        "cve",
+        "cve2026",
+        "phpbb",
+        "auth-bypass",
+        "vuln",
+        "vkev"
+      ],
+      "template": "http/cves/2026/CVE-2026-48611.yaml"
+    },
+    {
+      "id": "CVE-2026-48710",
+      "year": 2026,
+      "severity": "critical",
+      "name": "Starlette - Improper Validation of Unsafe Equivalence in Input",
+      "tags": [
+        "cve",
+        "cve2026",
+        "starlette",
+        "auth-bypass",
+        "badhost",
+        "vkev",
+        "kev"
+      ],
+      "template": "http/cves/2026/CVE-2026-48710.yaml"
+    },
+    {
+      "id": "CVE-2026-48907",
+      "year": 2026,
+      "severity": "critical",
+      "name": "Joomla! JCE extension < 2.9.99.5 unauthenticated RCE",
+      "tags": [
+        "cve",
+        "cve2026",
+        "joomla",
+        "jce",
+        "rce",
+        "unauth",
+        "intrusive",
+        "unauth",
+        "vkev",
+        "kev"
+      ],
+      "template": "http/cves/2026/CVE-2026-48907.yaml"
+    },
+    {
+      "id": "CVE-2026-48939",
+      "year": 2026,
+      "severity": "critical",
+      "name": "Joomla iCagenda < 3.9.10 - Unauthenticated Arbitrary File Upload RCE",
+      "tags": [
+        "cve",
+        "cve2026",
+        "joomla",
+        "icagenda",
+        "file-upload",
+        "rce",
+        "intrusive",
+        "kev",
+        "vkev"
+      ],
+      "template": "http/cves/2026/CVE-2026-48939.yaml"
+    },
+    {
+      "id": "CVE-2026-49060",
+      "year": 2026,
+      "severity": "critical",
+      "name": "Hippoo Mobile App for WooCommerce - Broken Access Control",
+      "tags": [
+        "cve",
+        "cve2026",
+        "wordpress",
+        "broken-access-control",
+        "privilege-escalation",
+        "hippoo",
+        "woocommerce",
+        "unauth",
+        "vuln",
+        "vkev"
+      ],
+      "template": "http/cves/2026/CVE-2026-49060.yaml"
+    },
+    {
+      "id": "CVE-2026-49468",
+      "year": 2026,
+      "severity": "critical",
+      "name": "LiteLLM Proxy < 1.84.0 - Host Header Authentication Bypass",
+      "tags": [
+        "cve",
+        "cve2026",
+        "litellm",
+        "auth-bypass",
+        "llm"
+      ],
+      "template": "http/cves/2026/CVE-2026-49468.yaml"
+    },
+    {
+      "id": "CVE-2026-49777",
+      "year": 2026,
+      "severity": "critical",
+      "name": "WordPress Product Slider Pro for WooCommerce < 3.5.4 - Supply Chain Backdoor RCE",
+      "tags": [
+        "cve",
+        "cve2026",
+        "wordpress",
+        "wp-plugin",
+        "backdoor",
+        "rce",
+        "supply-chain",
+        "woocommerce",
+        "unauth",
+        "shapedplugin",
+        "vkev"
+      ],
+      "template": "http/cves/2026/CVE-2026-49777.yaml"
+    },
+    {
+      "id": "CVE-2026-49952",
+      "year": 2026,
+      "severity": "critical",
+      "name": "Discuz! X5.0 - Authentication Bypass",
+      "tags": [
+        "cve",
+        "cve2026",
+        "discuz",
+        "auth-bypass",
+        "intrusive"
+      ],
+      "template": "http/cves/2026/CVE-2026-49952.yaml"
+    },
+    {
+      "id": "CVE-2026-50160",
+      "year": 2026,
+      "severity": "critical",
+      "name": "Hoppscotch <= 2026.4.1 - Mass Assignment JWT_SECRET Overwrite",
+      "tags": [
+        "cve",
+        "cve2026",
+        "hoppscotch",
+        "mass-assignment",
+        "jwt"
+      ],
+      "template": "http/cves/2026/CVE-2026-50160.yaml"
+    },
+    {
+      "id": "CVE-2026-5073",
+      "year": 2026,
+      "severity": "critical",
+      "name": "WordPress ARMember Premium <= 7.3.1 - Unauthenticated SQL Injection",
+      "tags": [
+        "cve",
+        "cve2026",
+        "sqli",
+        "time-based-sqli",
+        "wordpress",
+        "wp",
+        "wp-plugin",
+        "armember",
+        "unauth",
+        "vkev"
+      ],
+      "template": "http/cves/2026/CVE-2026-5073.yaml"
+    },
+    {
+      "id": "CVE-2026-50751",
+      "year": 2026,
+      "severity": "critical",
+      "name": "Check Point IKEv1 Remote-Access VPN - Certificate Authentication Bypass",
+      "tags": [
+        "cve",
+        "cve2026",
+        "checkpoint",
+        "vpn",
+        "ike",
+        "ikev1",
+        "auth-bypass",
+        "js",
+        "kev",
+        "vkev"
+      ],
+      "template": "http/cves/2026/CVE-2026-50751.yaml"
+    },
+    {
+      "id": "CVE-2026-52806",
+      "year": 2026,
+      "severity": "critical",
+      "name": "Gogs <= 0.14.2 - Authenticated RCE via git rebase Argument Injection",
+      "tags": [
+        "cve",
+        "cve2026",
+        "gogs",
+        "rce",
+        "argument-injection",
+        "git",
+        "authenticated",
+        "passive",
+        "vkev"
+      ],
+      "template": "http/cves/2026/CVE-2026-52806.yaml"
+    },
+    {
+      "id": "CVE-2026-52824",
+      "year": 2026,
+      "severity": "critical",
+      "name": "Kimai <= 2.57.0 - Default APP_SECRET Authentication Bypass",
+      "tags": [
+        "cve",
+        "cve2026",
+        "kimai",
+        "default-secret",
+        "auth-bypass",
+        "account-takeover"
+      ],
+      "template": "http/cves/2026/CVE-2026-52824.yaml"
+    },
+    {
+      "id": "CVE-2026-53519",
+      "year": 2026,
+      "severity": "critical",
+      "name": "Nezha Dashboard < 2.0.13 - Path Traversal",
+      "tags": [
+        "cve",
+        "cve2026",
+        "nezha",
+        "lfi",
+        "traversal",
+        "unauth"
+      ],
+      "template": "http/cves/2026/CVE-2026-53519.yaml"
+    },
+    {
+      "id": "CVE-2026-53576",
+      "year": 2026,
+      "severity": "critical",
+      "name": "Kestra <= 1.3.20 - Remote Code Execution",
+      "tags": [
+        "cve",
+        "cve2026",
+        "kestra",
+        "rce",
+        "oast",
+        "intrusive",
+        "vkev"
+      ],
+      "template": "http/cves/2026/CVE-2026-53576.yaml"
+    },
+    {
+      "id": "CVE-2026-53595",
+      "year": 2026,
+      "severity": "critical",
+      "name": "FreeScout < 1.8.224 - Invite Hash Authorization Bypass",
+      "tags": [
+        "cve",
+        "cve2026",
+        "freescout",
+        "helpdesk",
+        "laravel",
+        "authbypass",
+        "unauth"
+      ],
+      "template": "http/cves/2026/CVE-2026-53595.yaml"
+    },
+    {
+      "id": "CVE-2026-53753",
+      "year": 2026,
+      "severity": "critical",
+      "name": "Crawl4AI <= 0.8.6 - Remote Code Execution",
+      "tags": [
+        "cve",
+        "cve2026",
+        "crawl4ai",
+        "unclecode",
+        "rce",
+        "sandbox-escape"
+      ],
+      "template": "http/cves/2026/CVE-2026-53753.yaml"
+    },
+    {
+      "id": "CVE-2026-53787",
+      "year": 2026,
+      "severity": "critical",
+      "name": "Magento 2 Amasty Order Attributes < 4.0.0 - Unauthenticated Arbitrary File Upload",
+      "tags": [
+        "cve",
+        "cve2026",
+        "magento",
+        "amasty",
+        "file-upload",
+        "rce",
+        "unauth",
+        "intrusive"
+      ],
+      "template": "http/cves/2026/CVE-2026-53787.yaml"
+    },
+    {
+      "id": "CVE-2026-53976",
+      "year": 2026,
+      "severity": "critical",
+      "name": "OpenChamber <1.13.0 - Unauthenticated Arbitrary File Read",
+      "tags": [
+        "cve",
+        "cve2026",
+        "openchamber",
+        "lfi",
+        "traversal",
+        "unauth",
+        "oss"
+      ],
+      "template": "http/cves/2026/CVE-2026-53976.yaml"
+    },
+    {
+      "id": "CVE-2026-54836",
+      "year": 2026,
+      "severity": "critical",
+      "name": "YMC Filter - SQL Injection",
+      "tags": [
+        "cve",
+        "cve2026",
+        "wordpress",
+        "wp-plugin",
+        "sqli",
+        "ymc-smart-filter",
+        "unauth"
+      ],
+      "template": "http/cves/2026/CVE-2026-54836.yaml"
+    },
+    {
+      "id": "CVE-2026-5524",
+      "year": 2026,
+      "severity": "critical",
+      "name": "Divi Form Builder <=5.1.8 - Unauthenticated Arbitrary File Upload RCE",
+      "tags": [
+        "cve",
+        "cve2026",
+        "wordpress",
+        "wp-plugin",
+        "divi",
+        "elegantthemes",
+        "file-upload",
+        "rce",
+        "unauth",
+        "intrusive",
+        "vkev"
+      ],
+      "template": "http/cves/2026/CVE-2026-5524.yaml"
+    },
+    {
+      "id": "CVE-2026-55450",
+      "year": 2026,
+      "severity": "critical",
+      "name": "Langflow < 1.9.1 - Unauthenticated File Upload",
+      "tags": [
+        "cve",
+        "cve2026",
+        "langflow",
+        "unauth",
+        "intrusive",
+        "vkev"
+      ],
+      "template": "http/cves/2026/CVE-2026-55450.yaml"
+    },
+    {
+      "id": "CVE-2026-5562",
+      "year": 2026,
+      "severity": "critical",
+      "name": "Provectus kafka-ui <=0.7.2 - Remote Code Execution",
+      "tags": [
+        "cve",
+        "cve2026",
+        "rce",
+        "kafka-ui",
+        "provectus",
+        "groovy",
+        "injection",
+        "intrusive"
+      ],
+      "template": "http/cves/2026/CVE-2026-5562.yaml"
+    },
+    {
+      "id": "CVE-2026-56265",
+      "year": 2026,
+      "severity": "critical",
+      "name": "Crawl4AI < 0.8.7 - Hardcoded JWT Signing Key Authentication Bypass",
+      "tags": [
+        "cve",
+        "cve2026",
+        "crawl4ai",
+        "auth-bypass",
+        "jwt",
+        "hardcoded-credentials",
+        "unauth"
+      ],
+      "template": "http/cves/2026/CVE-2026-56265.yaml"
+    },
+    {
+      "id": "CVE-2026-56290",
+      "year": 2026,
+      "severity": "critical",
+      "name": "Page Builder CK <= 3.5.10 - Unauthenticated Arbitrary File Upload",
+      "tags": [
+        "cve",
+        "cve2026",
+        "joomla",
+        "pagebuilderck",
+        "file-upload",
+        "rce",
+        "intrusive",
+        "kev",
+        "vkev"
+      ],
+      "template": "http/cves/2026/CVE-2026-56290.yaml"
+    },
+    {
+      "id": "CVE-2026-56291",
+      "year": 2026,
+      "severity": "critical",
+      "name": "Balbooa Forms < 2.4.1 - Unauthenticated Arbitrary File Upload",
+      "tags": [
+        "cve",
+        "cve2026",
+        "joomla",
+        "balbooa",
+        "baforms",
+        "file-upload",
+        "rce",
+        "vuln",
+        "kev",
+        "vkev"
+      ],
+      "template": "http/cves/2026/CVE-2026-56291.yaml"
+    },
+    {
+      "id": "CVE-2026-56292",
+      "year": 2026,
+      "severity": "critical",
+      "name": "AcyMailing < 10.11.1 - Unauthenticated SQL Injection",
+      "tags": [
+        "cve",
+        "cve2026",
+        "acymailing",
+        "joomla",
+        "wordpress",
+        "sqli",
+        "unauth"
+      ],
+      "template": "http/cves/2026/CVE-2026-56292.yaml"
+    },
+    {
+      "id": "CVE-2026-56782",
+      "year": 2026,
+      "severity": "critical",
+      "name": "Gorse < 0.5.10 - Unauthenticated Database Dump",
+      "tags": [
+        "cve",
+        "cve2026",
+        "gorse",
+        "unauth",
+        "exposure",
+        "misconfig"
+      ],
+      "template": "http/cves/2026/CVE-2026-56782.yaml"
+    },
+    {
+      "id": "CVE-2026-5718",
+      "year": 2026,
+      "severity": "critical",
+      "name": "Drag and Drop Multiple File Upload - CF7 <= 1.3.9.6 - Remote Code Execution",
+      "tags": [
+        "cve",
+        "cve2026",
+        "wordpress",
+        "wp-plugin",
+        "file-upload",
+        "rce",
+        "intrusive",
+        "unauth",
+        "vkev"
+      ],
+      "template": "http/cves/2026/CVE-2026-5718.yaml"
+    },
+    {
+      "id": "CVE-2026-57827",
+      "year": 2026,
+      "severity": "critical",
+      "name": "RSFiles! for Joomla - Arbitrary File Upload",
+      "tags": [
+        "cve",
+        "cve2026",
+        "joomla",
+        "rsjoomla",
+        "rsfiles",
+        "file-upload",
+        "rce",
+        "intrusive"
+      ],
+      "template": "http/cves/2026/CVE-2026-57827.yaml"
+    },
+    {
+      "id": "CVE-2026-58123",
+      "year": 2026,
+      "severity": "critical",
+      "name": "Hermes WebUI < 0.51.788 - Remote Code Execution",
+      "tags": [
+        "cve",
+        "cve2026",
+        "hermes-webui",
+        "rce",
+        "terminal",
+        "unauth",
+        "oast"
+      ],
+      "template": "http/cves/2026/CVE-2026-58123.yaml"
+    },
+    {
+      "id": "CVE-2026-58138",
+      "year": 2026,
+      "severity": "critical",
+      "name": "Orkes Conductor 3.21.21-3.30.1 - Remote Code Execution",
+      "tags": [
+        "cve",
+        "cve2026",
+        "conductor",
+        "graalvm",
+        "rce",
+        "intrusive",
+        "vkev"
+      ],
+      "template": "http/cves/2026/CVE-2026-58138.yaml"
+    },
+    {
+      "id": "CVE-2026-58455",
+      "year": 2026,
+      "severity": "critical",
+      "name": "Dockwatch <= 0.6.567 - OS Command Injection",
+      "tags": [
+        "cve",
+        "cve2026",
+        "dockwatch",
+        "rce",
+        "vkev"
+      ],
+      "template": "http/cves/2026/CVE-2026-58455.yaml"
+    },
+    {
+      "id": "CVE-2026-58644",
+      "year": 2026,
+      "severity": "critical",
+      "name": "Microsoft SharePoint Server - WS-Federation BinaryFormatter Deserialization RCE",
+      "tags": [
+        "cve",
+        "cve2026",
+        "sharepoint",
+        "rce",
+        "deserialization",
+        "microsoft",
+        "kev",
+        "vkev"
+      ],
+      "template": "http/cves/2026/CVE-2026-58644.yaml"
+    },
+    {
+      "id": "CVE-2026-59509",
+      "year": 2026,
+      "severity": "critical",
+      "name": "cve-search 4.0-6.0.0 - Unauthenticated NoSQL Injection",
+      "tags": [
+        "cve",
+        "cve2026",
+        "cve-search",
+        "mongodb",
+        "nosql-injection",
+        "unauth"
+      ],
+      "template": "http/cves/2026/CVE-2026-59509.yaml"
+    },
+    {
+      "id": "CVE-2026-59726",
+      "year": 2026,
+      "severity": "critical",
+      "name": "ruflo MCP Bridge - Unauthenticated RCE via terminal_execute",
+      "tags": [
+        "cve",
+        "cve2026",
+        "ruflo",
+        "mcp",
+        "rce",
+        "unauth",
+        "ghsa"
+      ],
+      "template": "http/cves/2026/CVE-2026-59726.yaml"
+    },
+    {
+      "id": "CVE-2026-59774",
+      "year": 2026,
+      "severity": "critical",
+      "name": "Gitea 1.22.1-1.27.0 - Unauthenticated Arbitrary File Read",
+      "tags": [
+        "cve",
+        "cve2026",
+        "gitea",
+        "lfi",
+        "traversal",
+        "markup"
+      ],
+      "template": "http/cves/2026/CVE-2026-59774.yaml"
+    },
+    {
+      "id": "CVE-2026-59801",
+      "year": 2026,
+      "severity": "critical",
+      "name": "9Router - Unauthenticated LLM Provider API Exposure",
+      "tags": [
+        "9router",
+        "unauth",
+        "api-exposure",
+        "misconfig",
+        "api-key-leak"
+      ],
+      "template": "http/cves/2026/CVE-2026-59801.yaml"
+    },
+    {
+      "id": "CVE-2026-60004",
+      "year": 2026,
+      "severity": "critical",
+      "name": "Gitea <= 1.27.0 - Pre-Auth Remote Code Execution",
+      "tags": [
+        "cve",
+        "cve2026",
+        "gitea",
+        "rce",
+        "intrusive",
+        "kev",
+        "vkev"
+      ],
+      "template": "http/cves/2026/CVE-2026-60004.yaml"
+    },
+    {
+      "id": "CVE-2026-61511",
+      "year": 2026,
+      "severity": "critical",
+      "name": "vBulletin 6.x - Remote Code Execution",
+      "tags": [
+        "cve",
+        "cve2026",
+        "vbulletin",
+        "rce",
+        "unauth",
+        "vkev"
+      ],
+      "template": "http/cves/2026/CVE-2026-61511.yaml"
+    },
+    {
+      "id": "CVE-2026-61560",
+      "year": 2026,
+      "severity": "critical",
+      "name": "GitLab MCP Server < 2.1.27 - Unauthenticated SSE Transport Access",
+      "tags": [
+        "cve",
+        "cve2026",
+        "mcp",
+        "gitlab",
+        "auth-bypass",
+        "exposure"
+      ],
+      "template": "http/cves/2026/CVE-2026-61560.yaml"
+    },
+    {
+      "id": "CVE-2026-63030",
+      "year": 2026,
+      "severity": "critical",
+      "name": "WordPress Core 6.9-7.0.1 - Pre-Auth Batch-Route Confusion",
+      "tags": [
+        "cve",
+        "cve2026",
+        "wordpress",
+        "wp-core",
+        "preauth",
+        "batch-api",
+        "route-confusion",
+        "vkev",
+        "kev"
+      ],
+      "template": "http/cves/2026/CVE-2026-63030.yaml"
+    },
+    {
+      "id": "CVE-2026-63077",
+      "year": 2026,
+      "severity": "critical",
+      "name": "JetBrains TeamCity < 2026.1.3, 2025.11.7 - Remote Code Execution",
+      "tags": [
+        "cve",
+        "cve2026",
+        "jetbrains",
+        "teamcity",
+        "rce",
+        "deserialization",
+        "kev",
+        "intrusive",
+        "vkev"
+      ],
+      "template": "http/cves/2026/CVE-2026-63077.yaml"
+    },
+    {
+      "id": "CVE-2026-6433",
+      "year": 2026,
+      "severity": "critical",
+      "name": "FlipperCode Custom CSS, JS & PHP <= 2.0.7 - Remote Code Execution",
+      "tags": [
+        "cve",
+        "cve2026",
+        "wordpress",
+        "wp-plugin",
+        "sqli",
+        "rce",
+        "custom-css-js-php",
+        "unauth",
+        "intrusive",
+        "vkev"
+      ],
+      "template": "http/cves/2026/CVE-2026-6433.yaml"
+    },
+    {
+      "id": "CVE-2026-64849",
+      "year": 2026,
+      "severity": "critical",
+      "name": "MLflow Webhook SSRF - Unauthenticated Full-Read via Redirect Bypass",
+      "tags": [
+        "cve",
+        "cve2026",
+        "mlflow",
+        "ssrf",
+        "oast",
+        "webhook",
+        "oss",
+        "vkev",
+        "kev"
+      ],
+      "template": "http/cves/2026/CVE-2026-64849.yaml"
+    },
+    {
+      "id": "CVE-2026-65761",
+      "year": 2026,
+      "severity": "critical",
+      "name": "Joomla Easy Store - SQL Injection",
+      "tags": [
+        "cve",
+        "cve2026",
+        "joomla",
+        "easystore",
+        "sql-injection",
+        "unauthenticated",
+        "vkev"
+      ],
+      "template": "http/cves/2026/CVE-2026-65761.yaml"
+    },
+    {
+      "id": "CVE-2026-67208",
+      "year": 2026,
+      "severity": "critical",
+      "name": "Juggle <= 1.6.0 - Unauthenticated Exposed H2 Database Console",
+      "tags": [
+        "cve",
+        "cve2026",
+        "juggle",
+        "h2",
+        "exposure",
+        "unauth",
+        "rce"
+      ],
+      "template": "http/cves/2026/CVE-2026-67208.yaml"
+    },
+    {
+      "id": "CVE-2026-6875",
+      "year": 2026,
+      "severity": "critical",
+      "name": "ServiceNow AI Platform - Pre-Auth JavaScript Sandbox Escape RCE",
+      "tags": [
+        "cve",
+        "cve2026",
+        "servicenow",
+        "rce",
+        "sandbox-escape",
+        "js-injection",
+        "vkev"
+      ],
+      "template": "http/cves/2026/CVE-2026-6875.yaml"
+    },
+    {
+      "id": "CVE-2026-69084",
+      "year": 2026,
+      "severity": "critical",
+      "name": "SiYuan - SQL Execution",
+      "tags": [
+        "cve",
+        "cve2026",
+        "siyuan",
+        "sqli",
+        "authenticated"
+      ],
+      "template": "http/cves/2026/CVE-2026-69084.yaml"
+    },
+    {
+      "id": "CVE-2026-69085",
+      "year": 2026,
+      "severity": "critical",
+      "name": "SiYuan <=3.7.2 - SQL Injection",
+      "tags": [
+        "cve",
+        "cve2026",
+        "siyuan",
+        "sqli",
+        "sqlite",
+        "unauth"
+      ],
+      "template": "http/cves/2026/CVE-2026-69085.yaml"
+    },
+    {
+      "id": "CVE-2026-69251",
+      "year": 2026,
+      "severity": "critical",
+      "name": "Flowise < 3.1.3 - Remote Code Execution",
+      "tags": [
+        "cve",
+        "cve2026",
+        "flowise",
+        "rce",
+        "authenticated",
+        "typeorm",
+        "intrusive"
+      ],
+      "template": "http/cves/2026/CVE-2026-69251.yaml"
+    },
+    {
+      "id": "CVE-2026-71209",
+      "year": 2026,
+      "severity": "critical",
+      "name": "Audiobookshelf - Authentication Bypass",
+      "tags": [
+        "cve",
+        "cve2026",
+        "audiobookshelf",
+        "auth-bypass",
+        "exposure"
+      ],
+      "template": "http/cves/2026/CVE-2026-71209.yaml"
+    },
+    {
+      "id": "CVE-2026-71362",
+      "year": 2026,
+      "severity": "critical",
+      "name": "Adobe Commerce/Magento - Customer Session Identity Switch",
+      "tags": [
+        "cve",
+        "cve2026",
+        "magento",
+        "adobe-commerce",
+        "ato",
+        "account-takeover",
+        "intrusive",
+        "vkev",
+        "kev"
+      ],
+      "template": "http/cves/2026/CVE-2026-71362.yaml"
+    },
+    {
+      "id": "CVE-2026-72898",
+      "year": 2026,
+      "severity": "critical",
+      "name": "Metabase - Unauthenticated SQL Injection",
+      "tags": [
+        "cve",
+        "cve2026",
+        "sqli",
+        "metabase",
+        "unauth",
+        "rce",
+        "kev",
+        "vkev"
+      ],
+      "template": "http/cves/2026/CVE-2026-72898.yaml"
+    },
+    {
+      "id": "CVE-2026-73034",
+      "year": 2026,
+      "severity": "critical",
+      "name": "DB-GPT <= 0.8.1 - Arbitrary File Write",
+      "tags": [
+        "cve",
+        "cve2026",
+        "dbgpt",
+        "eosphoros",
+        "lfi",
+        "traversal",
+        "file-write",
+        "intrusive"
+      ],
+      "template": "http/cves/2026/CVE-2026-73034.yaml"
+    },
+    {
+      "id": "CVE-2026-76904",
+      "year": 2026,
+      "severity": "critical",
+      "name": "GeoServer jsonArrayContains CQL Filter - SQL Injection",
+      "tags": [
+        "cve",
+        "cve2023",
+        "geoserver",
+        "sqli",
+        "jsonarraycontains",
+        "postgresql",
+        "osgeo",
+        "vkev"
+      ],
+      "template": "http/cves/2026/CVE-2026-76904.yaml"
+    },
+    {
+      "id": "CVE-2026-77806",
+      "year": 2026,
+      "severity": "critical",
+      "name": "SPIP < 4.4.22 - Unauthenticated RCE",
+      "tags": [
+        "cve",
+        "cve2026",
+        "spip",
+        "rce",
+        "unauth",
+        "vkev"
+      ],
+      "template": "http/cves/2026/CVE-2026-77806.yaml"
+    },
+    {
+      "id": "CVE-2026-8037",
+      "year": 2026,
+      "severity": "critical",
+      "name": "Progress ADC LoadMaster - Command Injection",
+      "tags": [
+        "cve",
+        "cve2026",
+        "progress",
+        "loadmaster",
+        "rce",
+        "vkev",
+        "kev"
+      ],
+      "template": "http/cves/2026/CVE-2026-8037.yaml"
+    },
+    {
+      "id": "CVE-2026-8054",
+      "year": 2026,
+      "severity": "critical",
+      "name": "dotCMS Core Publish Audit API - Unauthenticated SQL Injection",
+      "tags": [
+        "cve",
+        "cve2026",
+        "dotcms",
+        "sqli",
+        "unauth",
+        "time-based",
+        "vkev"
+      ],
+      "template": "http/cves/2026/CVE-2026-8054.yaml"
+    },
+    {
+      "id": "CVE-2026-81578",
+      "year": 2026,
+      "severity": "critical",
+      "name": "PaperCut NG/MF <=26.0.4 - Unauthenticated ConfigEditor Access via Tapestry Complex-Direct",
+      "tags": [
+        "cve",
+        "cve2026",
+        "papercut",
+        "auth-bypass",
+        "rce",
+        "unauth",
+        "tapestry",
+        "kev",
+        "vkev"
+      ],
+      "template": "http/cves/2026/CVE-2026-81578.yaml"
+    },
+    {
+      "id": "CVE-2026-8181",
+      "year": 2026,
+      "severity": "critical",
+      "name": "WordPress Burst Statistics 3.4.0-3.4.1.1 - Authentication Bypass",
+      "tags": [
+        "cve",
+        "cve2026",
+        "wp",
+        "wp-plugin",
+        "wordpress",
+        "burst-statistics",
+        "auth-bypass",
+        "unauth",
+        "vkev"
+      ],
+      "template": "http/cves/2026/CVE-2026-8181.yaml"
+    },
+    {
+      "id": "CVE-2026-82222",
+      "year": 2026,
+      "severity": "critical",
+      "name": "GiveWP <= 4.16.7.1 - Remote Code Execution",
+      "tags": [
+        "cve",
+        "cve2026",
+        "wordpress",
+        "wp-plugin",
+        "givewp",
+        "rce",
+        "deserialization",
+        "intrusive",
+        "vkev"
+      ],
+      "template": "http/cves/2026/CVE-2026-82222.yaml"
+    },
+    {
+      "id": "CVE-2026-82329",
+      "year": 2026,
+      "severity": "critical",
+      "name": "JFrog Artifactory Access Blank Join Key Authentication Bypass",
+      "tags": [
+        "cve",
+        "cve2026",
+        "jfrog",
+        "auth-bypass",
+        "vkev",
+        "kev"
+      ],
+      "template": "http/cves/2026/CVE-2026-82329.yaml"
+    },
+    {
+      "id": "CVE-2026-82456",
+      "year": 2026,
+      "severity": "critical",
+      "name": "argocd-mcp 0.8.0 - Unauthenticated MCP Session and Tool Access",
+      "tags": [
+        "cve",
+        "cve2026",
+        "argocd",
+        "argoproj",
+        "mcp",
+        "auth-bypass",
+        "exposure"
+      ],
+      "template": "http/cves/2026/CVE-2026-82456.yaml"
+    },
+    {
+      "id": "CVE-2026-84434",
+      "year": 2026,
+      "severity": "critical",
+      "name": "WordPress Gravity Forms Plugin <=3.1.0.4 - Unauthenticated Arbitrary File Upload",
+      "tags": [
+        "cve",
+        "cve2026",
+        "wordpress",
+        "plugin",
+        "gravityforms",
+        "file-upload",
+        "rce",
+        "unauth",
+        "vkev"
+      ],
+      "template": "http/cves/2026/CVE-2026-84434.yaml"
+    },
+    {
+      "id": "CVE-2026-85688",
+      "year": 2026,
+      "severity": "critical",
+      "name": "TEN Framework - Arbitrary File Read & Write",
+      "tags": [
+        "cve",
+        "cve2026",
+        "ten-framework",
+        "tman",
+        "lfi",
+        "ai",
+        "unauth"
+      ],
+      "template": "http/cves/2026/CVE-2026-85688.yaml"
+    },
+    {
+      "id": "CVE-2026-85706",
+      "year": 2026,
+      "severity": "critical",
+      "name": "GitLab CE/EE <=19.1.7/19.2.5/19.3.1 - Arbitrary File Read",
+      "tags": [
+        "cve",
+        "cve2026",
+        "gitlab",
+        "lfi",
+        "unauth",
+        "kev",
+        "vkev",
+        "vuln"
+      ],
+      "template": "http/cves/2026/CVE-2026-85706.yaml"
+    }
+  ]
+}

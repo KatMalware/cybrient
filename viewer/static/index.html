@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Cybrient — Pentest Console</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="/style.css" />
+</head>
+<body>
+<div id="app">
+  <!-- ================= SIDEBAR ================= -->
+  <aside class="sidebar">
+    <div class="brand">
+      <div class="brand-mark">⬡</div>
+      <div>
+        <div class="brand-name">CYBRIENT</div>
+        <div class="brand-sub">Autonomous Pentest</div>
+      </div>
+    </div>
+
+    <nav class="nav" id="nav">
+      <button class="nav-item active" data-view="overview"><span>▣</span> Overview</button>
+      <button class="nav-item" data-view="findings"><span>⚠</span> Findings <em id="navFindingCount">0</em></button>
+      <button class="nav-item" data-view="matrix"><span>⊞</span> Attack Matrix</button>
+      <button class="nav-item" data-view="activity"><span>≋</span> Agent Activity</button>
+    </nav>
+
+    <div class="scan-panel">
+      <div class="panel-title">New Scan</div>
+      <label class="fld">
+        <span>Target</span>
+        <input id="target" type="text" placeholder="http://127.0.0.1:3000" autocomplete="off" />
+      </label>
+
+      <div class="mode-cards" id="modeCards"><!-- injected --></div>
+
+      <details class="adv">
+        <summary>Advanced</summary>
+        <label class="fld">
+          <span>Auth cookie <i>(optional)</i></span>
+          <input id="cookie" type="text" placeholder="token=eyJ... ; or PHPSESSID=..." autocomplete="off" />
+        </label>
+        <label class="fld">
+          <span>LLM model <i>(optional)</i></span>
+          <input id="model" type="text" placeholder="ollama/llama3.2 (blank = default)" autocomplete="off" />
+        </label>
+      </details>
+
+      <button id="startBtn" class="btn btn-primary">▶ Launch Scan</button>
+      <button id="cancelBtn" class="btn btn-ghost" hidden>■ Cancel Scan</button>
+
+      <div id="scanStatus" class="scan-status" hidden>
+        <div class="ss-row"><span class="spinner"></span> <b id="ssMsg">Scanning…</b></div>
+        <div class="ss-sub" id="ssSub"></div>
+      </div>
+    </div>
+
+    <div class="sidebar-foot">
+      <div class="runpick">
+        <span>Run</span>
+        <select id="runSelect"></select>
+      </div>
+    </div>
+  </aside>
+
+  <!-- ================= MAIN ================= -->
+  <main class="main">
+    <header class="topbar">
+      <div>
+        <h1 id="pageTitle">Overview</h1>
+        <div class="crumb" id="targetCrumb">No scans yet</div>
+      </div>
+      <div class="top-right">
+        <span class="status-pill" id="statusPill"><i></i> idle</span>
+        <button class="btn btn-mini" id="refreshBtn" title="Refresh">⟳</button>
+      </div>
+    </header>
+
+    <!-- ===== OVERVIEW ===== -->
+    <section class="view" id="view-overview">
+      <div class="stat-row">
+        <div class="stat-card">
+          <div class="stat-label">Total Findings</div>
+          <div class="stat-value" id="statTotal">0</div>
+          <div class="stat-foot" id="statTotalFoot">across all categories</div>
+        </div>
+        <div class="stat-card danger">
+          <div class="stat-label">Critical / High</div>
+          <div class="stat-value" id="statCrit">0</div>
+          <div class="stat-foot">needs immediate attention</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">Tools Executed</div>
+          <div class="stat-value" id="statTools">0</div>
+          <div class="stat-foot">of 46 available</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">Agent Actions</div>
+          <div class="stat-value" id="statActions">0</div>
+          <div class="stat-foot">reasoning + tool steps</div>
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <div class="card">
+          <div class="card-head">Severity Distribution</div>
+          <div class="donut-wrap">
+            <div class="donut" id="donut"><div class="donut-hole"><b id="donutTotal">0</b><span>findings</span></div></div>
+            <ul class="legend" id="sevLegend"></ul>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-head">Technology / Tools Surface</div>
+          <div class="chips" id="toolChips"><div class="empty">No data yet.</div></div>
+          <div class="card-head" style="margin-top:18px">Scan Profile</div>
+          <div id="profileSummary" class="profile-summary"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== FINDINGS ===== -->
+    <section class="view" id="view-findings" hidden>
+      <div class="toolbar">
+        <div class="filters" id="sevFilters">
+          <button class="fbtn active" data-sev="all">All</button>
+          <button class="fbtn" data-sev="critical">Critical</button>
+          <button class="fbtn" data-sev="high">High</button>
+          <button class="fbtn" data-sev="medium">Medium</button>
+          <button class="fbtn" data-sev="low">Low</button>
+          <button class="fbtn" data-sev="info">Info</button>
+        </div>
+        <input id="findSearch" class="search" type="text" placeholder="Search findings…" />
+      </div>
+      <div class="findings" id="findingsList"><div class="empty">No findings to display.</div></div>
+    </section>
+
+    <!-- ===== ATTACK MATRIX ===== -->
+    <section class="view" id="view-matrix" hidden>
+      <div class="matrix" id="matrixGrid"><div class="empty">Loading attack matrix…</div></div>
+    </section>
+
+    <!-- ===== ACTIVITY ===== -->
+    <section class="view" id="view-activity" hidden>
+      <div class="act-bar">
+        <div class="act-stats" id="actStats"></div>
+        <input id="actSearch" class="search" type="text" placeholder="Filter steps…" />
+      </div>
+      <div class="live-console" id="liveConsole" hidden>
+        <div class="lc-head"><span class="lc-dot"></span> Live scan output <span id="lcCount"></span></div>
+        <pre class="lc-body" id="liveBody"></pre>
+      </div>
+      <div class="timeline" id="timeline"><div class="empty">No agent activity recorded for this run.</div></div>
+    </section>
+  </main>
+</div>
+<script src="/app.js"></script>
+</body>
+</html>
