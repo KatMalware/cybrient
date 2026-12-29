@@ -79,14 +79,17 @@ def generate_sarif(
 
         rule_id = f"cybrient/{category}"
 
-        # Build rule if not already seen
+        # Build rule if not already seen. The rule name must describe the
+        # category, not whichever finding happened to come first — viewers
+        # (e.g. GitHub code scanning) display it for every result of the rule.
         if rule_id not in seen_rule_ids:
             seen_rule_ids.add(rule_id)
+            rule_name = category.replace("_", " ").title()
             rules.append({
                 "id": rule_id,
-                "name": finding.title,
+                "name": rule_name,
                 "shortDescription": {
-                    "text": finding.title,
+                    "text": rule_name,
                 },
                 "fullDescription": {
                     "text": finding.description or f"{category} vulnerability detected by Cybrient.",
@@ -167,7 +170,7 @@ def generate_sarif(
     }
 
     # Write to file
-    with open(output_path, "w") as f:
+    with open(output_path, "w", encoding="utf-8") as f:
         json.dump(sarif, f, indent=2)
 
     return sarif

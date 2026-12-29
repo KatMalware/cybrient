@@ -1,6 +1,6 @@
 import json
 import html
-from datetime import datetime
+from datetime import datetime, timezone
 from typing import List
 from collections import Counter
 
@@ -9,10 +9,33 @@ from reporting.cvss import estimate_cvss_for_category
 from reporting.poc_generator import generate_curl_poc, generate_remediation
 from reporting.autofix import generate_fix
 
+# Severity rank shared with FindingStore.get_all / diff.py. Anything not in
+# the map is normalized to "info" so charts and totals never silently drop
+# findings (mirrors FindingStore.severity_counts).
+_SEV_RANK = {"critical": 0, "high": 1, "medium": 2, "low": 3, "info": 4}
+
+
+def _norm_severity(severity: str) -> str:
+    sev = (severity or "").lower()
+    return sev if sev in _SEV_RANK else "info"
+
+
+def _sort_key(f: Finding):
+    return (
+        _SEV_RANK.get(_norm_severity(f.severity), 5),
+        (f.category or "").lower(),
+        f.url or "",
+        f.parameter or "",
+        f.title or "",
+    )
+
 
 class ReportGenerator:
     def __init__(self, findings: List[Finding], target: str, scan_duration: float = 0.0, scan_mode: str = "standard"):
-        self.findings = findings
+        # Deterministic, severity-prioritized ordering for every output
+        # format — scan-order insertion is neither stable across runs nor
+        # useful to a reader, and unstable ordering makes report diffs noisy.
+        self.findings = sorted(findings, key=_sort_key)
         self.target = target
         self.scan_duration = scan_duration
         self.scan_mode = scan_mode
@@ -31,18 +54,18 @@ class ReportGenerator:
             "target": self.target,
             "scan_mode": self.scan_mode,
             "scan_duration_seconds": self.scan_duration,
-            "timestamp": datetime.utcnow().isoformat(),
+            "timestamp": datetime.now(timezone.utc).isoformat(),
             "total_findings": len(self.findings),
             "findings": [f.to_dict() for f in self.findings]
         }
-        with open(output_path, "w") as f:
+        with open(output_path, "w", encoding="utf-8") as f:
             json.dump(data, f, indent=2)
 
     def generate_markdown(self, output_path: str):
         lines = [
             f"# Penetration Test Report — {self.target}",
             "",
-            f"**Date:** {datetime.utcnow().strftime('%Y-%m-%d %H:%M:%S UTC')}",
+            f"**Date:** {datetime.now(timezone.utc).strftime('%Y-%m-%d %H:%M:%S UTC')}",
             f"**Scan Mode:** {self.scan_mode}",
             f"**Total Findings:** {len(self.findings)}",
             "",
@@ -65,6 +88,14 @@ class ReportGenerator:
                 "",
                 f"**Description:** {f.description or 'Vulnerability detected during automated scanning.'}",
                 "",
+            ])
+            if f.evidence:
+                lines.append("**Evidence:**")
+                lines.append("")
+                for e in f.evidence[:10]:
+                    lines.append(f"- `{str(e)}`")
+                lines.append("")
+            lines.extend([
                 "**Proof of Concept:**",
                 "```bash",
                 poc,
@@ -80,18 +111,19 @@ class ReportGenerator:
                 ""
             ])
 
-        with open(output_path, "w") as f:
+        with open(output_path, "w", encoding="utf-8") as f:
             f.write("\n".join(lines))
 
     def generate_html(self, output_path: str):
         """Generate a professional, self-contained HTML security report."""
 
-        timestamp = datetime.utcnow().strftime('%Y-%m-%d %H:%M:%S UTC')
+        timestamp = datetime.now(timezone.utc).strftime('%Y-%m-%d %H:%M:%S UTC')
 
-        # Severity counts for the summary
+        # Severity counts for the summary — normalized so a non-canonical
+        # severity lands in "info" instead of vanishing from the chart.
         sev_counts = Counter()
         for f in self.findings:
-            sev_counts[f.severity.lower()] += 1
+            sev_counts[_norm_severity(f.severity)] += 1
 
         # Determine overall risk rating
         if sev_counts.get("critical", 0) > 0:
@@ -118,7 +150,7 @@ class ReportGenerator:
             poc = generate_curl_poc(f)
             remediation_text = generate_remediation(f)
             fix = generate_fix(f)
-            sev = f.severity.lower()
+            sev = _norm_severity(f.severity)
 
             sev_badge_color = {
                 "critical": "#ef4444",
@@ -145,7 +177,7 @@ class ReportGenerator:
             <div class="finding-card">
                 <div class="finding-header">
                     <span class="finding-number">#{i}</span>
-                    <span class="severity-badge" style="background:{sev_badge_color}">{esc(f.severity.upper())}</span>
+                    <span class="severity-badge" style="background:{sev_badge_color}">{esc(sev.upper())}</span>
                     <span class="cvss-score">CVSS {score}</span>
                 </div>
                 <h3 class="finding-title">{esc(f.title)}</h3>
@@ -287,6 +319,6 @@ footer{{text-align:center;padding:2rem 0;margin-top:3rem;border-top:1px solid #1
 </body>
 </html>"""
 
-        with open(output_path, "w") as f:
+        with open(output_path, "w", encoding="utf-8") as f:
             f.write(full_html)
 

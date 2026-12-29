@@ -9,7 +9,7 @@ from urllib.parse import urlparse
 
 
 def _load(path):
-    with open(path) as f:
+    with open(path, encoding="utf-8") as f:
         data = json.load(f)
     # Accept either {"findings":[...]} or a bare list.
     if isinstance(data, dict):
