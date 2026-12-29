@@ -1,5 +1,6 @@
 import asyncio
 from dataclasses import dataclass
+from pathlib import Path
 import time
 import logging
 import base64
@@ -40,51 +41,105 @@ class DockerSandbox:
             self._client = None
 
     async def initialize(self):
-        """Build/pull the sandbox image if needed."""
+        """Ensure the sandbox image exists, building it from containers/ if not."""
         if not self._client:
             return
+        loop = asyncio.get_running_loop()
         try:
-            self._client.images.get(self.IMAGE_NAME)
+            await loop.run_in_executor(None, lambda: self._client.images.get(self.IMAGE_NAME))
         except docker.errors.ImageNotFound:
-            logger.warning(f"Image {self.IMAGE_NAME} not found. Please build it manually.")
+            await self._build_image()
+
+    async def _build_image(self):
+        """Build the sandbox image from the repo's containers/ directory."""
+        dockerfile_dir = Path(__file__).resolve().parent.parent / "containers"
+        if not (dockerfile_dir / "Dockerfile").exists():
+            logger.warning(
+                f"Image {self.IMAGE_NAME} not found and no Dockerfile at "
+                f"{dockerfile_dir}. Please build it manually."
+            )
+            return
+        logger.info(f"Building sandbox image {self.IMAGE_NAME} from {dockerfile_dir} ...")
+        loop = asyncio.get_running_loop()
+        try:
+            await loop.run_in_executor(
+                None,
+                lambda: self._client.images.build(
+                    path=str(dockerfile_dir), tag=self.IMAGE_NAME, rm=True
+                ),
+            )
+            logger.info(f"Sandbox image {self.IMAGE_NAME} built successfully.")
+        except Exception as e:
+            logger.warning(
+                f"Sandbox image build failed: {e}. "
+                "Sandboxed execution will fail until the image is built."
+            )
     
     async def execute(self, command: str, working_dir: str = '/workspace') -> SandboxResult:
-        """Execute a command inside a fresh container."""
+        """Execute a command inside a fresh container.
+
+        The container is always removed — even when the wait raises — so a
+        hung or failed run never leaks detached containers onto the host.
+        """
         if not self._client:
             return await LocalSandbox().execute(command, working_dir, self.timeout)
-            
+
         start_time = time.time()
         timed_out = False
+        container = None
+        loop = asyncio.get_running_loop()
         try:
             # Run in executor to avoid blocking the event loop
-            loop = asyncio.get_running_loop()
+            run_kwargs = dict(
+                command=command,
+                working_dir=working_dir,
+                detach=True,
+                network_mode="bridge" if self.network_enabled else "none",
+                mem_limit=self.memory_limit,
+                environment={"EXECUTION_TIMEOUT": str(self.timeout)},
+            )
+            if not self.network_enabled:
+                # Fully isolated runs need no capabilities at all. When the
+                # network is enabled we keep defaults so tools like nmap
+                # (NET_RAW for SYN scans) still work.
+                run_kwargs["cap_drop"] = ["ALL"]
             container = await loop.run_in_executor(
                 None,
-                lambda: self._client.containers.run(
-                    self.IMAGE_NAME,
-                    command=command,
-                    working_dir=working_dir,
-                    detach=True,
-                    network_mode="bridge" if self.network_enabled else "none",
-                    mem_limit=self.memory_limit,
-                    environment={"EXECUTION_TIMEOUT": str(self.timeout)}
-                )
+                lambda: self._client.containers.run(self.IMAGE_NAME, **run_kwargs),
             )
-            
-            # Wait for container to finish
-            result = await loop.run_in_executor(None, lambda: container.wait(timeout=self.timeout + 5))
-            exit_code = result.get('StatusCode', -1)
-            stdout = await loop.run_in_executor(None, lambda: container.logs(stdout=True, stderr=False).decode('utf-8', errors='replace'))
-            stderr = await loop.run_in_executor(None, lambda: container.logs(stdout=False, stderr=True).decode('utf-8', errors='replace'))
-            
-            await loop.run_in_executor(None, lambda: container.remove(force=True))
-            
+
+            # Wait for container to finish. A wait failure past the deadline
+            # means the command outlived its budget — only that is a timeout.
+            try:
+                result = await loop.run_in_executor(
+                    None, lambda: container.wait(timeout=self.timeout + 5)
+                )
+                exit_code = result.get('StatusCode', -1)
+            except Exception:
+                timed_out = True
+                exit_code = -1
+
+            # Best-effort log retrieval — a dead daemon must not mask the result
+            try:
+                stdout = await loop.run_in_executor(None, lambda: container.logs(stdout=True, stderr=False).decode('utf-8', errors='replace'))
+                stderr = await loop.run_in_executor(None, lambda: container.logs(stdout=False, stderr=True).decode('utf-8', errors='replace'))
+            except Exception:
+                stdout, stderr = "", ""
+
         except Exception as e:
-            timed_out = True
+            # Container never started (image missing, daemon down, ...) —
+            # that is an execution failure, not a timeout.
             exit_code = -1
             stdout = ""
             stderr = str(e)
-            
+
+        finally:
+            if container is not None:
+                try:
+                    await loop.run_in_executor(None, lambda: container.remove(force=True))
+                except Exception as e:
+                    logger.warning(f"Failed to remove sandbox container: {e}")
+
         duration = time.time() - start_time
         return SandboxResult(exit_code, stdout, stderr, timed_out, duration)
     
