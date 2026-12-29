@@ -11,7 +11,7 @@ Validates raw findings by:
 import os
 import time
 import asyncio
-from typing import Any, Optional
+from typing import Any
 
 from agent.findings import FindingStore
 from agents.verifier import FindingVerifier

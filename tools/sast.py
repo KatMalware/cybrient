@@ -11,7 +11,6 @@ normal report pipeline.
 """
 import asyncio
 import os
-from typing import Optional
 
 from agent.findings import Finding
 from payloads.sast_rules import (

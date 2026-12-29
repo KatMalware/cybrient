@@ -82,7 +82,7 @@ async def _run():
                 f0 = findings[0]
                 if f0.verification == "confirmed" and not (f0.request_data and f0.response_data):
                     failures.append(f"{path}: confirmed finding missing evidence")
-                    print(f"       [FAIL] confirmed finding has no request/response evidence")
+                    print("       [FAIL] confirmed finding has no request/response evidence")
     finally:
         httpd.shutdown()
 

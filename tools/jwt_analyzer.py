@@ -11,10 +11,9 @@ import base64
 import hashlib
 import hmac
 import json
-import re
 import time
 
-import httpx
+from core.safe_http import make_client
 
 
 class JWTAnalyzerTool:
@@ -185,7 +184,7 @@ class JWTAnalyzerTool:
             req_headers[header_name] = self.scope.cookie
 
         try:
-            async with httpx.AsyncClient(
+            async with make_client(self.scope, 
                 timeout=8,
                 follow_redirects=True,
                 headers=req_headers,

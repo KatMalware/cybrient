@@ -18,7 +18,6 @@ CATEGORY_CWE = {
     "blind_sqli": {"cwe": "CWE-89", "owasp": "A03:2021"},
     "nosqli": {"cwe": "CWE-943", "owasp": "A03:2021"},
     "cmdi": {"cwe": "CWE-78", "owasp": "A03:2021"},
-    "ssti": {"cwe": "CWE-94", "owasp": "A03:2021"},
     "lfi": {"cwe": "CWE-98", "owasp": "A03:2021"},
     "ssrf": {"cwe": "CWE-918", "owasp": "A10:2021"},
     "csrf": {"cwe": "CWE-352", "owasp": "A08:2021"},

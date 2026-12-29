@@ -9,7 +9,7 @@ from urllib.parse import (
     urlunparse,
 )
 
-import httpx
+from core.safe_http import make_client
 
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 from payloads import cmdi as cmdi_payloads
@@ -117,7 +117,7 @@ class CommandInjectionTool:
 
         # Determine method: if param not in URL query, use POST
         parsed = urlparse(url)
-        params = dict(
+        dict(
             parse_qsl(
                 parsed.query,
                 keep_blank_values=True
@@ -145,7 +145,7 @@ class CommandInjectionTool:
             req_headers[header_name] = self.scope.cookie
 
         try:
-            async with httpx.AsyncClient(
+            async with make_client(self.scope, 
                 timeout=10,
                 follow_redirects=True,
                 headers=req_headers
@@ -206,7 +206,7 @@ class CommandInjectionTool:
         time_detected = False
 
         try:
-            async with httpx.AsyncClient(
+            async with make_client(self.scope, 
                 timeout=15,
                 follow_redirects=True,
                 headers=req_headers

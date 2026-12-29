@@ -9,7 +9,7 @@ Performs static analysis on JavaScript bundles to find:
 import re
 from urllib.parse import urljoin
 
-import httpx
+from core.safe_http import make_client
 
 
 class DomXSSTool:
@@ -97,7 +97,7 @@ class DomXSSTool:
         analyzed_scripts = 0
 
         try:
-            async with httpx.AsyncClient(
+            async with make_client(self.scope, 
                 timeout=15,
                 follow_redirects=True,
                 headers=req_headers,

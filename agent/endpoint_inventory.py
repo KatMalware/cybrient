@@ -13,7 +13,7 @@ GET and a POST to the same path, or two different parameter sets.
 """
 from __future__ import annotations
 
-from dataclasses import dataclass, field
+from dataclasses import dataclass
 from typing import Optional
 from urllib.parse import urlparse, parse_qsl
 

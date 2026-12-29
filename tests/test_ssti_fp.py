@@ -27,17 +27,19 @@ class FakeScope:
 
 
 def _run(handler):
-    orig = ssti_mod.httpx.AsyncClient
+    # Patch make_client's inner transport so the ScopeGuardTransport stays in
+    # the request path while no real network is touched.
+    orig = ssti_mod.make_client
 
-    def patched(*a, **kw):
-        kw["transport"] = httpx.MockTransport(handler)
-        return orig(*a, **kw)
+    def patched(scope, *a, **kw):
+        kw["inner"] = httpx.MockTransport(handler)
+        return orig(scope, *a, **kw)
 
-    ssti_mod.httpx.AsyncClient = patched
+    ssti_mod.make_client = patched
     try:
         return asyncio.run(SSTITool(FakeScope()).execute("https://t/x", parameter="q"))
     finally:
-        ssti_mod.httpx.AsyncClient = orig
+        ssti_mod.make_client = orig
 
 
 def _catchall_handler(request):

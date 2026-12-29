@@ -27,7 +27,7 @@ import sys
 import uuid
 from urllib.parse import urlparse, urlunparse
 
-import httpx
+from core.safe_http import make_client
 
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 from tools.http_headers import DEFAULT_HEADERS
@@ -119,7 +119,7 @@ class WorkflowBolaTool:
 
         created_id = None
         cleanup_status = "skipped"
-        async with httpx.AsyncClient(timeout=10, follow_redirects=False) as c:
+        async with make_client(self.scope, timeout=10, follow_redirects=False) as c:
             # 1) create as identity A
             try:
                 if create_method.upper() in ("PUT",):

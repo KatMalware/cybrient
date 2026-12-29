@@ -5,7 +5,7 @@ carries attack-surface keys (endpoints/parameters/api_inventory/forms/pages),
 so AgentState.attack_surface.update() ingests them automatically. Accepts a
 local file path, a raw spec string, or an http(s) URL (fetched within scope).
 """
-import httpx
+from core.safe_http import make_client
 
 from recon.spec_importer import import_spec
 
@@ -20,7 +20,7 @@ class SpecImportTool:
         req_headers = {}
         if getattr(self.scope, "cookie", None):
             req_headers[getattr(self.scope, "auth_header_name", "Cookie")] = self.scope.cookie
-        async with httpx.AsyncClient(timeout=15, follow_redirects=True,
+        async with make_client(self.scope, timeout=15, follow_redirects=True,
                                      headers=req_headers) as client:
             r = await client.get(url)
             return r.text

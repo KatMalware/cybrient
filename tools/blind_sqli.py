@@ -11,7 +11,7 @@ from urllib.parse import (
     urlunparse,
 )
 
-import httpx
+from core.safe_http import make_client
 
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 from payloads import blind_sqli as blind_payloads
@@ -312,99 +312,138 @@ class BlindSQLiTool:
             header_name = getattr(self.scope, "auth_header_name", "Cookie")
             req_headers[header_name] = self.scope.cookie
 
+        # Suspect = single-shot signal that did not reproduce. Reported as a
+        # candidate but NEVER as validated (that was a false-positive source).
+        boolean_suspect = False
+        time_suspect = False
+
         try:
-            async with httpx.AsyncClient(
+            async with make_client(self.scope, 
                 timeout=15,
                 follow_redirects=True,
                 headers=req_headers
             ) as client:
 
                 # -----------------------------------------
-                # BOOLEAN-BASED BLIND SQLI
+                # BASELINE + NATURAL VARIANCE
+                # Two identical baseline requests measure how much the page
+                # changes on its own (nonces, timestamps, rotating ads). Any
+                # "difference" smaller than this natural variance is noise,
+                # not injection.
                 # -----------------------------------------
-
-                # Use first boolean pair from dataset
-                true_canary = blind_payloads.BOOLEAN_TRUE[0].replace(
-                    "1'", f"{original_value}'"
-                )
-                false_canary = blind_payloads.BOOLEAN_FALSE[0].replace(
-                    "1'", f"{original_value}'"
-                )
-
-                true_url = self._build_url(
-                    url, parameter, true_canary
-                )
-                false_url = self._build_url(
-                    url, parameter, false_canary
-                )
-
-                true_len = 0
-                false_len = 0
-                true_status = 0
-                false_status = 0
-
-                if self.scope.is_allowed(true_url):
-                    try:
-                        true_resp = await client.get(
-                            true_url
-                        )
-                        true_len = len(true_resp.text)
-                        true_status = (
-                            true_resp.status_code
-                        )
-                    except Exception:
-                        pass
-
-                if self.scope.is_allowed(false_url):
-                    try:
-                        false_resp = await client.get(
-                            false_url
-                        )
-                        false_len = len(false_resp.text)
-                        false_status = (
-                            false_resp.status_code
-                        )
-                    except Exception:
-                        pass
-
-                len_diff = abs(true_len - false_len)
-
-                # Significant content difference between
-                # true and false conditions = blind sqli
-                boolean_detected = (
-                    len_diff > 50
-                    and true_len > 0
-                    and false_len > 0
-                )
-
-                boolean_results.append({
-                    "true_condition": true_canary,
-                    "false_condition": false_canary,
-                    "true_length": true_len,
-                    "false_length": false_len,
-                    "length_difference": len_diff,
-                    "true_status": true_status,
-                    "false_status": false_status,
-                    "detected": boolean_detected
-                })
-
-                # -----------------------------------------
-                # TIME-BASED BLIND SQLI
-                # -----------------------------------------
-
-                # Get baseline timing first
                 baseline_url = self._build_url(
                     url, parameter, original_value
                 )
-
-                start = time.monotonic()
-                try:
-                    await client.get(baseline_url)
-                except Exception:
-                    pass
-                baseline_time = (
-                    time.monotonic() - start
+                baseline_lens = []
+                for _ in range(2):
+                    try:
+                        r = await client.get(baseline_url)
+                        baseline_lens.append(len(r.text))
+                    except Exception:
+                        pass
+                baseline_len = baseline_lens[0] if baseline_lens else 0
+                natural_variance = (
+                    abs(baseline_lens[0] - baseline_lens[1])
+                    if len(baseline_lens) == 2 else 0
                 )
+                tolerance = max(50, natural_variance * 2 + 10)
+
+                # -----------------------------------------
+                # BOOLEAN-BASED BLIND SQLI
+                # TRUE must match the baseline, FALSE must diverge from TRUE
+                # by more than the tolerance, and the pair must REPEAT. A
+                # single-shot length diff on a dynamic page is the #1 source
+                # of blind-SQLi false positives.
+                # -----------------------------------------
+                for true_raw, false_raw in blind_payloads.BOOLEAN_PAIRS[:2]:
+                    if boolean_detected:
+                        break
+
+                    true_canary = true_raw.replace(
+                        "1'", f"{original_value}'"
+                    )
+                    false_canary = false_raw.replace(
+                        "1'", f"{original_value}'"
+                    )
+                    true_url = self._build_url(
+                        url, parameter, true_canary
+                    )
+                    false_url = self._build_url(
+                        url, parameter, false_canary
+                    )
+
+                    if not (self.scope.is_allowed(true_url)
+                            and self.scope.is_allowed(false_url)):
+                        continue
+
+                    async def _fetch(u):
+                        try:
+                            resp = await client.get(u)
+                            return len(resp.text), resp.status_code
+                        except Exception:
+                            return 0, 0
+
+                    true_len, true_status = await _fetch(true_url)
+                    false_len, false_status = await _fetch(false_url)
+                    len_diff = abs(true_len - false_len)
+
+                    # First pass: TRUE ≈ baseline, FALSE diverges from TRUE.
+                    first_pass = (
+                        true_len > 0
+                        and false_len > 0
+                        and abs(true_len - baseline_len) <= tolerance
+                        and len_diff > tolerance
+                    )
+
+                    confirmed = False
+                    if first_pass:
+                        # Confirmation pass: the differential must reproduce
+                        # with stable lengths (dynamic content won't repeat).
+                        true_len2, _ = await _fetch(true_url)
+                        false_len2, _ = await _fetch(false_url)
+                        confirmed = (
+                            abs(true_len2 - true_len) <= tolerance
+                            and abs(false_len2 - false_len) <= tolerance
+                            and abs(true_len2 - false_len2) > tolerance
+                        )
+
+                    if first_pass and not confirmed:
+                        boolean_suspect = True
+
+                    boolean_results.append({
+                        "true_condition": true_canary,
+                        "false_condition": false_canary,
+                        "true_length": true_len,
+                        "false_length": false_len,
+                        "length_difference": len_diff,
+                        "true_status": true_status,
+                        "false_status": false_status,
+                        "confirmed": confirmed,
+                        "detected": confirmed
+                    })
+
+                    if confirmed:
+                        boolean_detected = True
+
+                # -----------------------------------------
+                # TIME-BASED BLIND SQLI
+                # Uses each payload's own sleep threshold from the dataset
+                # (previously ignored — a hardcoded 2.5s) and requires the
+                # delay to REPEAT on a confirmation request. A one-off slow
+                # response (GC pause, network jitter, tarpit) is not proof.
+                # -----------------------------------------
+
+                # Baseline timing: 2 samples, take the MINIMUM (least
+                # congested estimate of the true round-trip).
+                base_times = []
+                for _ in range(2):
+                    t0 = time.monotonic()
+                    try:
+                        await client.get(baseline_url)
+                    except Exception:
+                        pass
+                    base_times.append(time.monotonic() - t0)
+                baseline_time = min(base_times) if base_times else 0.0
 
                 time_canaries = []
                 for db_name, payloads in blind_payloads.TIME_BASED.items():
@@ -412,9 +451,11 @@ class BlindSQLiTool:
                         final = payload_str.replace(
                             "1'", f"{original_value}'"
                         )
-                        time_canaries.append((final, db_name))
+                        time_canaries.append((final, db_name, threshold))
 
-                for canary, db_type in time_canaries:
+                for canary, db_type, threshold in time_canaries:
+                    if time_detected:
+                        break
                     test_url = self._build_url(
                         url, parameter, canary
                     )
@@ -432,9 +473,26 @@ class BlindSQLiTool:
                     elapsed = time.monotonic() - start
 
                     delayed = (
-                        elapsed > 2.5
-                        and elapsed > baseline_time + 2.0
+                        elapsed > threshold
+                        and elapsed > baseline_time + threshold * 0.8
                     )
+
+                    confirmed = False
+                    if delayed:
+                        # Confirmation: the SAME payload must delay again.
+                        start = time.monotonic()
+                        try:
+                            await client.get(test_url)
+                        except Exception:
+                            pass
+                        elapsed2 = time.monotonic() - start
+                        confirmed = (
+                            elapsed2 > threshold
+                            and elapsed2 > baseline_time + threshold * 0.8
+                        )
+
+                    if delayed and not confirmed:
+                        time_suspect = True
 
                     time_results.append({
                         "canary": canary[:40] + "...",
@@ -443,10 +501,12 @@ class BlindSQLiTool:
                         "baseline": round(
                             baseline_time, 2
                         ),
+                        "threshold": threshold,
+                        "confirmed": confirmed,
                         "delayed": delayed
                     })
 
-                    if delayed:
+                    if confirmed:
                         time_detected = True
 
         except Exception as exc:
@@ -473,7 +533,14 @@ class BlindSQLiTool:
         # Merge: if SQLMap found blind vuln but our scanner didn't
         sqlmap_vuln = sqlmap_result.get("sqlmap_vulnerable", False)
 
-        candidate = boolean_detected or time_detected or sqlmap_vuln
+        # Confirmed signals: a differential that REPRODUCED (or sqlmap, which
+        # does its own confirmation internally). Suspect signals are reported
+        # as candidates only — never validated.
+        candidate = (
+            boolean_detected or time_detected
+            or boolean_suspect or time_suspect
+            or sqlmap_vuln
+        )
 
         technique = None
         if boolean_detected:
@@ -486,9 +553,13 @@ class BlindSQLiTool:
                 technique = f"sqlmap_{sqlmap_techs[0]}"
             else:
                 technique = "sqlmap_blind_detected"
+        elif boolean_suspect:
+            technique = "boolean_based (unconfirmed)"
+        elif time_suspect:
+            technique = "time_based (unconfirmed)"
 
-        # Validated if any method confirmed
-        validated = candidate or sqlmap_vuln
+        # Validated ONLY on a reproduced differential or sqlmap confirmation.
+        validated = boolean_detected or time_detected or sqlmap_vuln
 
         return {
             "success": True,

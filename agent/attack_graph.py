@@ -1,4 +1,4 @@
-from typing import Dict, List, Any, Optional
+from typing import Dict, Any, Optional
 
 class GraphNode:
     def __init__(self, node_id: str, node_type: str, label: str, data: Optional[Dict[str, Any]] = None):

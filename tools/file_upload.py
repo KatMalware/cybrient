@@ -11,7 +11,7 @@ import io
 import re
 from urllib.parse import urljoin
 
-import httpx
+from core.safe_http import make_client
 
 
 class FileUploadTool:
@@ -133,7 +133,7 @@ class FileUploadTool:
         tested_endpoints = []
 
         try:
-            async with httpx.AsyncClient(
+            async with make_client(self.scope, 
                 timeout=15,
                 follow_redirects=True,
                 headers=req_headers,

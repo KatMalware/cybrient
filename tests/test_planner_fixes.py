@@ -13,7 +13,6 @@ a mock attack surface — no network requests are made.
 """
 
 import sys
-import json
 sys.path.insert(0, '.')
 
 from agent.planner import Planner
@@ -208,7 +207,7 @@ def test_planner_routing():
         print(f"  ✅ TEST 5: New tools routed ({sorted(new_reached)})")
         passed += 1
     else:
-        print(f"  ❌ TEST 5: analyze/nuclei still not routed")
+        print("  ❌ TEST 5: analyze/nuclei still not routed")
         failed += 1
 
     # Test 6: No "Parameter not in URL" style errors
@@ -231,7 +230,7 @@ def test_planner_routing():
                 bad_params.append((s, t, p))
 
     if not bad_params:
-        print(f"  ✅ TEST 6: Phase 11 uses valid parameters")
+        print("  ✅ TEST 6: Phase 11 uses valid parameters")
         passed += 1
     else:
         print(f"  ❌ TEST 6: Phase 11 uses invalid params: {bad_params}")

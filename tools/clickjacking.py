@@ -1,5 +1,5 @@
 """Clickjacking (missing framing protection) tool."""
-import httpx
+from core.safe_http import make_client
 from payloads import clickjacking as P
 
 
@@ -18,7 +18,7 @@ class ClickjackingTool:
             req_headers[getattr(self.scope, "auth_header_name", "Cookie")] = self.scope.cookie
 
         try:
-            async with httpx.AsyncClient(timeout=8, follow_redirects=True,
+            async with make_client(self.scope, timeout=8, follow_redirects=True,
                                          headers=req_headers) as client:
                 r = await client.get(url)
         except Exception as e:

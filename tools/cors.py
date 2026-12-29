@@ -1,5 +1,5 @@
 """CORS misconfiguration tool."""
-import httpx
+from core.safe_http import make_client
 from payloads import cors as P
 
 
@@ -20,7 +20,7 @@ class CORSTool:
         detected = False
         issues = []
         try:
-            async with httpx.AsyncClient(timeout=8, follow_redirects=True) as client:
+            async with make_client(self.scope, timeout=8, follow_redirects=True) as client:
                 for origin, desc in P.TEST_ORIGINS:
                     h = dict(req_headers)
                     h["Origin"] = origin

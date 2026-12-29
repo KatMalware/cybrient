@@ -1,6 +1,6 @@
 from urllib.parse import urlparse
 
-import httpx
+from core.safe_http import make_client
 
 from recon.baseline import ensure as ensure_baseline
 
@@ -55,7 +55,7 @@ class AuthTool:
             req_headers[header_name] = self.scope.cookie
 
         try:
-            async with httpx.AsyncClient(
+            async with make_client(self.scope, 
                 timeout=8,
                 follow_redirects=True,
                 headers=req_headers

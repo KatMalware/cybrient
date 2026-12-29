@@ -714,6 +714,46 @@ class PentestAgent:
         except Exception as _rexc:
             print(f"[!] Reconciliation skipped: {_rexc}")
 
+        # Independent re-test verification (FindingVerifier): each finding is
+        # re-tested with bounded, scope-guarded confirmation requests before
+        # scoring. Verdicts downgrade false positives BEFORE they reach the
+        # report — the single biggest accuracy control in the pipeline.
+        # Previously this layer existed (agents/verifier.py) but was never
+        # wired into the scan path.
+        try:
+            from agents.verifier import FindingVerifier
+            _verifier = FindingVerifier(
+                self.scope,
+                tool_registry=self.tools,
+                llm_provider=self.llm_provider,
+            )
+            _v_confirmed = _v_fp = 0
+            for _f in self.state.findings:
+                # Already proven by tool evidence — the PoC tier handles these.
+                if getattr(_f, "status", "") == "exploited":
+                    continue
+                _vr = await _verifier.verify(_f)
+                _verdict = _vr.get("verdict")
+                _f.verification_detail = _vr.get("detail", "")
+                if _verdict == "confirmed":
+                    _f.verification = "confirmed"
+                    _f.confidence = "high"
+                    _v_confirmed += 1
+                elif _verdict == "unconfirmed":
+                    # Re-test did not reproduce the condition — likely a
+                    # false positive. Keep it visible but clearly downgraded.
+                    _f.verification = "unconfirmed"
+                    _f.confidence = "low"
+                    _v_fp += 1
+                elif getattr(_f, "verification", "unverified") == "unverified":
+                    _f.verification = "suspected"
+            if self.state.findings:
+                print(f"[*] Verification pass: {_v_confirmed} re-test confirmed, "
+                      f"{_v_fp} unconfirmed (likely false positives), "
+                      f"{len(self.state.findings) - _v_confirmed - _v_fp} inconclusive")
+        except Exception as _vexc:
+            print(f"[!] Verification pass skipped: {_vexc}")
+
         # PoC validation tier (Shannon-style "No Exploit, No Report"): classify
         # each finding into exploited / validated / suspected from the evidence
         # already captured. Deterministic, launches no new attacks. Done here so
@@ -1581,7 +1621,7 @@ class PentestAgent:
         ):
             return
 
-        validated = result.get(
+        result.get(
             "validated",
             False
         )

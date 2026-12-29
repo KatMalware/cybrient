@@ -51,18 +51,20 @@ def _inactive_baseline():
 
 
 def _run_auth(scope, handler):
-    """Run AuthTool.execute with its httpx client routed through MockTransport."""
-    orig = auth_mod.httpx.AsyncClient
+    """Run AuthTool.execute with its scope-guarded client routed through
+    MockTransport (patches make_client's inner transport, so the
+    ScopeGuardTransport is still exercised)."""
+    orig = auth_mod.make_client
 
-    def patched(*a, **kw):
-        kw["transport"] = httpx.MockTransport(handler)
-        return orig(*a, **kw)
+    def patched(scope, *a, **kw):
+        kw["inner"] = httpx.MockTransport(handler)
+        return orig(scope, *a, **kw)
 
-    auth_mod.httpx.AsyncClient = patched
+    auth_mod.make_client = patched
     try:
         return asyncio.run(AuthTool(scope).execute(url="https://www.noteboat.store/"))
     finally:
-        auth_mod.httpx.AsyncClient = orig
+        auth_mod.make_client = orig
 
 
 def _spa_handler(request):

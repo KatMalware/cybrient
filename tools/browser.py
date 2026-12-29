@@ -415,7 +415,7 @@ class BrowserTool:
                     base = url.rstrip("/")
                     # Trim a trailing file segment (e.g. /WebGoat) stays; a
                     # trailing .mvc/.html page is replaced by the suffix.
-                    root = base.rsplit("/", 1)[0] if base.rsplit("/", 1)[-1].count(".") else base
+                    base.rsplit("/", 1)[0] if base.rsplit("/", 1)[-1].count(".") else base
                     tried = set()
                     for suffix in self._ENTRY_SUFFIXES:
                         entry = (base + "/" + suffix) if suffix and not suffix.startswith("#") else (

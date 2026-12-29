@@ -238,7 +238,7 @@ class Planner:
             if tool_name == "crawl":
                 already_crawled = self._is_attempted(state, "crawl", state.target)
                 if already_crawled:
-                    print(f"[*] Crawl already executed once. Skipping duplicate crawl request from LLM.")
+                    print("[*] Crawl already executed once. Skipping duplicate crawl request from LLM.")
                     return self._fallback_action(state)
 
             # Prevent infinite loops on identical repeated calls
@@ -1088,7 +1088,7 @@ class Planner:
         # Extract all pages, forms, and discovered parameters
         pages = surface.get("pages", [])
         forms = surface.get("forms", [])
-        discovered_params = surface.get("parameters", [])
+        surface.get("parameters", [])
 
         # Parameters that should NOT be tested for injection
         NON_INJECTABLE = {

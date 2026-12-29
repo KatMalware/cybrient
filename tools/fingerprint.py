@@ -6,7 +6,7 @@ a pure function (easy to test and reusable by the recon agent); `FingerprintTool
 fetches the URL and wraps it in the standard tool interface.
 """
 import re
-import httpx
+from core.safe_http import make_client
 
 from payloads.fingerprints import (
     HEADER_SIGNATURES, COOKIE_SIGNATURES, BODY_SIGNATURES,
@@ -88,7 +88,7 @@ class FingerprintTool:
         req_headers = build_headers(self.scope)
 
         try:
-            async with httpx.AsyncClient(timeout=12, follow_redirects=True,
+            async with make_client(self.scope, timeout=12, follow_redirects=True,
                                          headers=req_headers) as client:
                 r = await client.get(url)
         except Exception as e:

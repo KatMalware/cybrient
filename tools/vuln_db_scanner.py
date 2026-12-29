@@ -18,7 +18,7 @@ from __future__ import annotations
 import asyncio
 from urllib.parse import urlparse, urljoin
 
-import httpx
+from core.safe_http import make_client
 
 from tools.fingerprint import fingerprint_response
 from tools.http_headers import build_headers
@@ -187,7 +187,7 @@ class VulnDBScanTool:
         technologies = {}
 
         try:
-            async with httpx.AsyncClient(timeout=8, follow_redirects=True,
+            async with make_client(self.scope, timeout=8, follow_redirects=True,
                                          headers=headers, verify=False) as client:
                 # ---- 1. fingerprint + version match ----
                 try:

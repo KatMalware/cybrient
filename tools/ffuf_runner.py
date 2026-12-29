@@ -207,7 +207,7 @@ class FFUFTool:
                 f"ffuf discovered {len(results)} hidden endpoint(s)"
                 + (f" ({suppressed} catch-all/soft-404 hit(s) suppressed)" if suppressed else "")
                 if results else
-                (f"ffuf found no additional endpoints"
+                ("ffuf found no additional endpoints"
                  + (f" ({suppressed} catch-all/soft-404 hit(s) suppressed)" if suppressed else ""))
             ),
         }

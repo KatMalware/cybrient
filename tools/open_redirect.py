@@ -7,7 +7,7 @@ from urllib.parse import (
     urljoin,
 )
 
-import httpx
+from core.safe_http import make_client
 
 
 class OpenRedirectTool:
@@ -129,7 +129,7 @@ class OpenRedirectTool:
             req_headers[header_name] = self.scope.cookie
 
         try:
-            async with httpx.AsyncClient(
+            async with make_client(self.scope, 
                 timeout=8,
                 follow_redirects=False,
                 headers=req_headers

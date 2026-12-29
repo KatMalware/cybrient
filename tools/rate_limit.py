@@ -6,7 +6,7 @@ sensitive endpoint => credential-stuffing / brute-force exposure. The burst is
 deliberately small and capped so it probes, not floods.
 """
 import asyncio
-import httpx
+from core.safe_http import make_client
 from payloads import rate_limit as P
 
 
@@ -58,7 +58,7 @@ class RateLimitTool:
                     signal = hit
 
         try:
-            async with httpx.AsyncClient(timeout=8, follow_redirects=True,
+            async with make_client(self.scope, timeout=8, follow_redirects=True,
                                          headers=req_headers) as client:
                 tasks = [one(client) for _ in range(P.BURST)]
                 await asyncio.gather(*tasks, return_exceptions=True)

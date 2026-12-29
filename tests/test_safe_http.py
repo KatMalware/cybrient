@@ -12,8 +12,7 @@ import sys
 
 import httpx
 
-from core.safe_http import (make_client, in_scope, host_is_blocked,
-                            ScopeGuardTransport)
+from core.safe_http import (make_client, in_scope, host_is_blocked)
 
 
 class FakeScope:

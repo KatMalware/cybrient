@@ -1,6 +1,6 @@
 """CRLF Injection / HTTP Response Splitting tool."""
-from urllib.parse import urlparse, parse_qsl, urlencode, urlunparse
-import httpx
+from urllib.parse import urlparse, parse_qsl, urlunparse
+from core.safe_http import make_client
 from payloads import crlf as P
 from payloads import payload_db
 from tools.http_headers import build_headers
@@ -56,7 +56,7 @@ class CRLFTool:
         detected = False
         results = []
         try:
-            async with httpx.AsyncClient(timeout=8, follow_redirects=False,
+            async with make_client(self.scope, timeout=8, follow_redirects=False,
                                          headers=req_headers) as client:
                 for param in targets:
                     for payload in payload_db.augment(P.PAYLOADS, "crlf", self.scope):

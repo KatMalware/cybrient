@@ -6,7 +6,7 @@ from urllib.parse import (
     urlunparse,
 )
 
-import httpx
+from core.safe_http import make_client
 
 
 # Resource names that are PUBLIC by design — reading them by a different id is
@@ -76,7 +76,7 @@ class IDORTool:
 
         catchall = getattr(self.scope, "catchall", None)
         try:
-            async with httpx.AsyncClient(timeout=8, follow_redirects=True, headers=req_headers) as client:
+            async with make_client(self.scope, timeout=8, follow_redirects=True, headers=req_headers) as client:
                 for test_id in test_ids:
                     test_url = self._build_url(url, parameter, test_id)
                     if not self.scope.is_allowed(test_url):
@@ -116,11 +116,10 @@ class IDORTool:
         # -------------------------------------------------
         path_findings = []
         list_findings = []
-        parsed_url = urlparse(url)
-        base_url = f"{parsed_url.scheme}://{parsed_url.netloc}"
+        urlparse(url)
 
         try:
-            async with httpx.AsyncClient(timeout=8, follow_redirects=True, headers=req_headers) as client:
+            async with make_client(self.scope, timeout=8, follow_redirects=True, headers=req_headers) as client:
                 path_findings = await self._test_path_idor(client, url)
                 list_findings = await self._test_listing_endpoints(client, url)
         except Exception:

@@ -1,7 +1,7 @@
 import re
 from urllib.parse import urljoin
 
-import httpx
+from core.safe_http import make_client
 
 
 _EMAIL_RE = re.compile(r'[A-Za-z0-9._%+\-]+@[A-Za-z0-9.\-]+\.[A-Za-z]{2,}')
@@ -86,7 +86,7 @@ class InfoDisclosureTool:
             req_headers[header_name] = self.scope.cookie
 
         try:
-            async with httpx.AsyncClient(
+            async with make_client(self.scope, 
                 timeout=8,
                 follow_redirects=True,
                 headers=req_headers
@@ -190,7 +190,7 @@ class InfoDisclosureTool:
         if discovered:
             catchall = getattr(self.scope, "catchall", None)
             try:
-                async with httpx.AsyncClient(timeout=8, follow_redirects=True) as anon:
+                async with make_client(self.scope, timeout=8, follow_redirects=True) as anon:
                     for api_url in discovered[:120]:
                         if not self.scope.is_allowed(api_url):
                             continue

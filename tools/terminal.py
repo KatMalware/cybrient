@@ -1,4 +1,3 @@
-import asyncio
 
 class TerminalTool:
     name = 'terminal'

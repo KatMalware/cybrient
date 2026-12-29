@@ -1,10 +1,8 @@
 import os
 import sys
-import json
 import shutil
 import asyncio
 import tempfile
-import subprocess
 import re
 from urllib.parse import (
     urlparse,
@@ -14,7 +12,7 @@ from urllib.parse import (
     urljoin,
 )
 
-import httpx
+from core.safe_http import make_client
 
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 from payloads import ssrf_payloads
@@ -214,7 +212,7 @@ class SSRFTool:
 
         # ----- Phase 1: Built-in classic SSRF (internal IP access) -----
         try:
-            async with httpx.AsyncClient(
+            async with make_client(self.scope, 
                 timeout=8, follow_redirects=True, headers=req_headers
             ) as client:
                 for payload in self.SSRF_PAYLOADS:
@@ -253,7 +251,7 @@ class SSRFTool:
                 callback = oast.payload_url(token)
                 test_url = self._build_url(url, parameter, callback)
                 if self.scope.is_allowed(test_url):
-                    async with httpx.AsyncClient(
+                    async with make_client(self.scope, 
                         timeout=8, follow_redirects=True, headers=req_headers
                     ) as client:
                         try:
@@ -277,15 +275,14 @@ class SSRFTool:
         # ----- Phase 2: Built-in redirect-based SSRF -----
         if not ssrf_detected:
             try:
-                async with httpx.AsyncClient(
+                async with make_client(self.scope, 
                     timeout=8, follow_redirects=False, headers=req_headers
                 ) as client:
-                    original_value = params.get(parameter, "")
+                    params.get(parameter, "")
                     try:
-                        baseline = await client.get(url)
-                        baseline_status = baseline.status_code
+                        await client.get(url)
                     except Exception:
-                        baseline_status = 200
+                        pass
 
                     for payload in self.REDIRECT_PAYLOADS:
                         test_url = self._build_url(url, parameter, payload)
@@ -510,7 +507,7 @@ class SSRFTool:
 
             result["ssrfmap_ran"] = True
             output = stdout.decode("utf-8", errors="replace")
-            err_output = stderr.decode("utf-8", errors="replace")
+            stderr.decode("utf-8", errors="replace")
             result["ssrfmap_output"] = output[:2000]
 
             # Parse SSRFmap output for vulnerability indicators
@@ -564,7 +561,7 @@ class SSRFTool:
             )
             return result
 
-        print(f"[*] Gopherus: Generating gopher payloads for SSRF exploitation")
+        print("[*] Gopherus: Generating gopher payloads for SSRF exploitation")
 
         python_bin = sys.executable or "python3"
 
@@ -724,7 +721,7 @@ class SSRFTool:
             # Parse See-SURF output for discovered SSRF parameters
             # See-SURF typically outputs lines like:
             # "POSSIBLE SSRF PARAMETER: url" or "Found: param_name"
-            output_lower = output.lower()
+            output.lower()
             for line in output.splitlines():
                 line_lower = line.strip().lower()
                 if any(keyword in line_lower for keyword in [

@@ -1,4 +1,5 @@
 import asyncio
+import os
 import re
 import httpx
 from agent.agent import PentestAgent
@@ -9,7 +10,12 @@ from llm.provider import LLMProvider
 
 
 async def detect_target(target: str) -> str:
-    """Detect what application is running on the target."""
+    """Detect what application is running on the target.
+
+    NOTE: intentionally uses a raw httpx client (NOT
+    core.safe_http.make_client): this runs before the ScopeManager
+    exists — the target URL was supplied directly by the user and is
+    in-scope by construction."""
     try:
         async with httpx.AsyncClient(
             follow_redirects=True, timeout=10
@@ -21,16 +27,16 @@ async def detect_target(target: str) -> str:
                 import re as _re
                 ver = _re.search(r'DVWA\)?\s*(v[\d.]+[^<]*)', resp.text)
                 version = ver.group(1).strip() if ver else "unknown"
-                print(f"[*] Detected application: DVWA")
+                print("[*] Detected application: DVWA")
                 print(f"[*] Version/title: {version}")
                 return "dvwa"
             elif "juice shop" in body or "owasp juice" in body:
-                print(f"[*] Detected application: Juice Shop")
+                print("[*] Detected application: Juice Shop")
                 return "juice_shop"
             else:
                 title_match = re.search(r'<title>(.*?)</title>', resp.text, re.IGNORECASE)
                 title = title_match.group(1) if title_match else "unknown"
-                print(f"[*] Detected application: UNKNOWN")
+                print("[*] Detected application: UNKNOWN")
                 print(f"[*] Title: {title}")
                 return "unknown"
     except Exception as exc:
@@ -74,6 +80,9 @@ async def dvwa_login(target: str) -> str:
 
     print("[*] DVWA Auto-Login...")
 
+    # NOTE: raw httpx client is deliberate — the ScopeManager is only
+    # created AFTER login (it carries the session cookie obtained here),
+    # and this flow talks exclusively to the user-supplied target.
     async with httpx.AsyncClient(
         follow_redirects=True,
         timeout=10
@@ -169,12 +178,12 @@ async def dvwa_login(target: str) -> str:
         )
 
         if is_on_vuln_page and has_vuln_content:
-            print(f"[*] DVWA login successful")
+            print("[*] DVWA login successful")
             print(f"[*] Session cookie: {cookie}")
             print(f"[*] Verified: /vulnerabilities/sqli/ accessible (len={len(verify_resp.text)})")
             return cookie
         else:
-            print(f"[!] DVWA login verification failed")
+            print("[!] DVWA login verification failed")
             print(f"[!]   URL: {verify_url}")
             print(f"[!]   Status: {verify_resp.status_code}")
             print(f"[!]   Page length: {len(verify_resp.text)}")
@@ -189,6 +198,9 @@ async def juice_shop_login(target: str) -> str:
 
     print("[*] Juice Shop Auto-Login...")
 
+    # NOTE: raw httpx client is deliberate — same pre-scope bootstrap
+    # case as dvwa_login: the session token produced here is what the
+    # ScopeManager is built around; only the user-supplied target is hit.
     async with httpx.AsyncClient(
         follow_redirects=True,
         timeout=15
@@ -246,7 +258,7 @@ async def juice_shop_login(target: str) -> str:
                 }
             )
             if login_resp.status_code != 200:
-                print(f"[!] Admin login also failed")
+                print("[!] Admin login also failed")
                 return None
 
         auth_data = login_resp.json().get("authentication", {})
@@ -256,7 +268,7 @@ async def juice_shop_login(target: str) -> str:
             print("[!] No JWT token received")
             return None
 
-        print(f"[*] Juice Shop login successful")
+        print("[*] Juice Shop login successful")
         print(f"[*] JWT token: {token[:50]}...")
 
         # Step 3: Verify authenticated access
@@ -271,7 +283,7 @@ async def juice_shop_login(target: str) -> str:
         # But for Juice Shop we need Authorization header, so we store
         # the full bearer string
         auth_header = f"Bearer {token}"
-        print(f"[*] Auth header set")
+        print("[*] Auth header set")
         return auth_header
 
 
@@ -348,7 +360,7 @@ async def main():
         cookie = await juice_shop_login(target)
         auth_header_name = "Authorization"
     else:
-        print(f"[*] Unknown application — proceeding without auth")
+        print("[*] Unknown application — proceeding without auth")
 
     # -----------------------------------------
     # Scope (with session cookie/token)

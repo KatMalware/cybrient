@@ -86,12 +86,11 @@ class ToolRegistry:
         if len(registered) < expected:
             # Derive expected tool names from TOOL_DEFS so this set
             # never goes stale when new tools are added.
-            all_expected = set()
             for mod_path, cls_name in TOOL_DEFS:
                 # Instantiate a throwaway to read .name, but that's expensive;
                 # instead, just use what we already registered + what failed.
                 pass
-            all_expected = set(registered)  # what we have
+            set(registered)  # what we have
             # The diff (expected - registered count) already tells us something
             # is missing; list what we don't have by name from failed imports.
             missing_count = expected - len(registered)

@@ -17,8 +17,8 @@ import sys
 
 import httpx
 
-from auth.login import (LoginConfig, LoginOutcome, compute_totp, perform_login,
-                        login_config_from_env, establish_all_sessions,
+from auth.login import (LoginConfig, compute_totp, perform_login,
+                        establish_all_sessions,
                         _dig, _auto_token)
 from auth.profiles import load_profiles_from_env
 

@@ -9,7 +9,7 @@ reasoning rather than forcing retrieval into every decision.
 """
 from __future__ import annotations
 
-from rag.documents import Chunk, chunk_text, looks_secret, format_for_prompt
+from rag.documents import chunk_text, looks_secret, format_for_prompt
 from rag.vector_store import get_vector_store
 
 

@@ -7,7 +7,7 @@ from urllib.parse import (
     urlunparse,
 )
 
-import httpx
+from core.safe_http import make_client
 
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 from payloads import lfi as lfi_payloads
@@ -76,7 +76,7 @@ class LFITool:
             }
 
         parsed = urlparse(url)
-        params = dict(
+        dict(
             parse_qsl(
                 parsed.query,
                 keep_blank_values=True
@@ -103,7 +103,7 @@ class LFITool:
         req_headers = build_headers(self.scope)  # browser UA + any learned WAF bypass
 
         try:
-            async with httpx.AsyncClient(
+            async with make_client(self.scope, 
                 timeout=10,
                 follow_redirects=True,
                 headers=req_headers
@@ -173,19 +173,37 @@ class LFITool:
                             in body
                         )
 
-                        # Also check if response is
-                        # mostly base64 (long alphanumeric)
-                        is_base64_like = (
-                            len(body) > 50
-                            and body.replace(
-                                "\n", ""
-                            ).replace(
-                                "\r", ""
-                            ).isalnum()
+                        # Strong confirmation: actually base64-decode the
+                        # response and look for file-content indicators in
+                        # the decoded bytes. A merely "base64-looking" body
+                        # (hashes, tokens, IDs) is NOT evidence — that was a
+                        # false-positive source.
+                        decoded_hit = False
+                        try:
+                            import base64 as _b64
+                            stripped = "".join(body.split())
+                            if len(stripped) > 32 and len(stripped) % 4 == 0:
+                                decoded = _b64.b64decode(
+                                    stripped, validate=True
+                                ).decode("utf-8", errors="ignore")
+                                decoded_hit = any(
+                                    ind in decoded
+                                    for ind in self.UNIX_INDICATORS
+                                )
+                        except Exception:
+                            decoded_hit = False
+
+                        # Response must also differ from the baseline — a page
+                        # that always returns the same body (catch-all/SPA)
+                        # cannot be a disclosure.
+                        differs_from_baseline = (
+                            baseline_len == 0
+                            or abs(len(body) - baseline_len) > 20
                         )
 
                         triggered = (
-                            wrapper_hit or is_base64_like
+                            (wrapper_hit or decoded_hit)
+                            and differs_from_baseline
                         )
 
                         results.append({
@@ -196,7 +214,7 @@ class LFITool:
                             "wrapper_indicator": (
                                 wrapper_hit
                             ),
-                            "base64_like": is_base64_like,
+                            "decoded_content_hit": decoded_hit,
                             "triggered": triggered
                         })
 

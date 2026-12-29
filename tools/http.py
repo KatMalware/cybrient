@@ -1,4 +1,4 @@
-import httpx
+from core.safe_http import make_client
 
 from scope.manager import ScopeManager
 
@@ -38,7 +38,7 @@ class HTTPTool:
 
             from tools.http_headers import build_headers
 
-            async with httpx.AsyncClient(
+            async with make_client(self.scope, 
                 timeout=10,
                 follow_redirects=False,
                 headers=build_headers(self.scope),

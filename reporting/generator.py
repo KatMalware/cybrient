@@ -5,7 +5,7 @@ from typing import List
 from collections import Counter
 
 from agent.findings import Finding
-from reporting.cvss import estimate_cvss_for_category, score_to_severity
+from reporting.cvss import estimate_cvss_for_category
 from reporting.poc_generator import generate_curl_poc, generate_remediation
 from reporting.autofix import generate_fix
 
@@ -41,11 +41,11 @@ class ReportGenerator:
     def generate_markdown(self, output_path: str):
         lines = [
             f"# Penetration Test Report — {self.target}",
-            f"",
+            "",
             f"**Date:** {datetime.utcnow().strftime('%Y-%m-%d %H:%M:%S UTC')}",
             f"**Scan Mode:** {self.scan_mode}",
             f"**Total Findings:** {len(self.findings)}",
-            f"",
+            "",
             "## Findings Summary",
             ""
         ]
@@ -62,16 +62,16 @@ class ReportGenerator:
                 f"- **Category:** {f.category}",
                 f"- **URL:** `{f.url}`",
                 f"- **Parameter:** `{f.parameter or 'N/A'}`",
-                f"",
+                "",
                 f"**Description:** {f.description or 'Vulnerability detected during automated scanning.'}",
-                f"",
+                "",
                 "**Proof of Concept:**",
                 "```bash",
                 poc,
                 "```",
-                f"",
+                "",
                 f"**Remediation:** {remediation}",
-                f"",
+                "",
                 f"**Suggested Fix** ({fix['kind']}):",
                 f"```{fix['language']}",
                 fix["patch"],

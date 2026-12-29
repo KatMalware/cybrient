@@ -21,7 +21,7 @@ from __future__ import annotations
 from dataclasses import dataclass, field
 from urllib.parse import urlparse
 
-from agent.endpoint_inventory import build_inventory, QUERY, FORM, JSON, PATH
+from agent.endpoint_inventory import build_inventory, QUERY, FORM, JSON
 
 
 _URL_PARAMS = {"url", "to", "redirect", "redirect_uri", "next", "return",
@@ -168,7 +168,7 @@ class ApplicationModel:
                     "read_url": read_n.attrs.get("url"),
                     "steps": [
                         f"Create a {res.label} object as identity A via {create_n.label}",
-                        f"Capture the new object id from the response",
+                        "Capture the new object id from the response",
                         f"Attempt to read it as identity B via {read_n.label}",
                         "Expect denial (403/404); cross-identity read ⇒ BOLA",
                     ],
@@ -205,7 +205,7 @@ class ApplicationModel:
             for i, step in enumerate(sc["steps"], 1):
                 lines.append(f"      {i}. {step}")
             lines.append(f"      preconditions: {'; '.join(sc['preconditions'])}")
-            lines.append(f"      evidence: " +
+            lines.append("      evidence: " +
                          "; ".join(p["detail"] for p in sc["provenance"][:3]))
         return "\n".join(lines)
 

@@ -1,7 +1,7 @@
 import re
 from urllib.parse import urlparse
 
-import httpx
+from core.safe_http import make_client
 
 
 class CSRFTool:
@@ -28,7 +28,7 @@ class CSRFTool:
             req_headers[header_name] = self.scope.cookie
 
         try:
-            async with httpx.AsyncClient(
+            async with make_client(self.scope, 
                 timeout=10, follow_redirects=True, headers=req_headers
             ) as client:
                 res = await client.get(url)

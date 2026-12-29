@@ -1,6 +1,6 @@
 """XPath Injection tool (error-signature based)."""
 from urllib.parse import urlparse, parse_qsl, urlencode, urlunparse
-import httpx
+from core.safe_http import make_client
 from payloads import xpath as P
 from payloads import payload_db
 from tools.http_headers import build_headers
@@ -32,7 +32,7 @@ class XPathTool:
         detected = False
         evidence = []
         try:
-            async with httpx.AsyncClient(timeout=8, follow_redirects=True,
+            async with make_client(self.scope, timeout=8, follow_redirects=True,
                                          headers=req_headers) as client:
                 for param in targets:
                     for payload in payload_db.augment(P.PAYLOADS, "xpath", self.scope):

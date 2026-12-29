@@ -11,6 +11,8 @@ import os
 import shutil
 import sys
 
+import pytest
+
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
 from scope.manager import ScopeManager
@@ -31,6 +33,8 @@ def test_scope_enforced():
     print("  ✓ scope enforced (out-of-scope target rejected)")
 
 
+@pytest.mark.skipif(shutil.which("ffuf") is None,
+                    reason="ffuf binary not installed on this system")
 def test_discovery_and_surface_merge():
     async def _run():
         base, httpd = start_mock_server()

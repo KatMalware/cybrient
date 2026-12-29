@@ -42,7 +42,11 @@ def registrable_domain(host: str) -> str:
 
 
 async def _crtsh(domain: str) -> set:
-    """Query crt.sh certificate transparency logs for subdomains."""
+    """Query crt.sh certificate transparency logs for subdomains.
+
+    NOTE: intentionally uses a raw httpx client (NOT core.safe_http
+    .make_client): crt.sh is a third-party API outside the scan scope, so the
+    scope guard would always block it. No auth cookie is attached here."""
     url = f"https://crt.sh/?q=%25.{domain}&output=json"
     found = set()
     try:

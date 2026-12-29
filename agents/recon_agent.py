@@ -6,7 +6,7 @@ and produces a comprehensive attack surface map.
 
 import asyncio
 import time
-from typing import Any, Optional
+from typing import Any
 
 
 class ReconAgent:

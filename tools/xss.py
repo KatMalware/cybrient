@@ -8,7 +8,7 @@ from urllib.parse import (
 )
 
 import re
-import httpx
+from core.safe_http import make_client
 
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 from payloads import xss as xss_payloads
@@ -195,7 +195,7 @@ class XSSTool:
         req_headers = build_headers(self.scope)  # browser UA + any learned WAF bypass
 
         try:
-            async with httpx.AsyncClient(
+            async with make_client(self.scope, 
                 timeout=10, follow_redirects=True, headers=req_headers
             ) as client:
                 for test in tests:
@@ -262,7 +262,7 @@ class XSSTool:
                 xss_payloads.ALL_PAYLOADS, "xss", self.scope
             )
             try:
-                async with httpx.AsyncClient(
+                async with make_client(self.scope, 
                     timeout=10, follow_redirects=True, headers=req_headers
                 ) as payload_client:
                     for xss_payload in all_payloads:

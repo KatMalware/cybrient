@@ -1,5 +1,5 @@
 """Host header injection / password-reset poisoning tool."""
-import httpx
+from core.safe_http import make_client
 from payloads import host_header as P
 
 
@@ -20,7 +20,7 @@ class HostHeaderTool:
         detected = False
         reflections = []
         try:
-            async with httpx.AsyncClient(timeout=8, follow_redirects=False) as client:
+            async with make_client(self.scope, timeout=8, follow_redirects=False) as client:
                 for vec in P.VECTORS:
                     h = dict(base_headers)
                     h.update(vec)

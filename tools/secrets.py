@@ -1,7 +1,7 @@
 """Secret / API-key leakage scanner (HTML + referenced JS)."""
 import re
 from urllib.parse import urljoin, urlparse
-import httpx
+from core.safe_http import make_client
 from payloads import secrets as P
 
 
@@ -32,7 +32,7 @@ class SecretsTool:
 
         findings = []
         try:
-            async with httpx.AsyncClient(timeout=8, follow_redirects=True,
+            async with make_client(self.scope, timeout=8, follow_redirects=True,
                                          headers=req_headers) as client:
                 r = await client.get(url)
                 html = r.text
@@ -40,7 +40,7 @@ class SecretsTool:
 
                 # Scan up to 10 referenced same-origin JS files.
                 js_urls = re.findall(r'<script[^>]+src=["\']([^"\']+)["\']', html, re.I)
-                base = f"{urlparse(url).scheme}://{urlparse(url).netloc}"
+                f"{urlparse(url).scheme}://{urlparse(url).netloc}"
                 seen = 0
                 for ju in js_urls:
                     if seen >= 10:

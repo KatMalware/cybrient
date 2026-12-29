@@ -21,7 +21,7 @@ import string
 import asyncio
 from urllib.parse import urlparse, parse_qsl, urlencode, urlunparse
 
-import httpx
+from core.safe_http import make_client
 
 try:
     from tools.ai_analyzer import AIResponseAnalyzer
@@ -121,7 +121,7 @@ class FindingVerifier:
                            parsed.params, urlencode(params, doseq=True), parsed.fragment))
 
     def _client(self, follow=True):
-        return httpx.AsyncClient(timeout=self.timeout, follow_redirects=follow,
+        return make_client(self.scope, timeout=self.timeout, follow_redirects=follow,
                                  headers=self._headers())
 
     def _need_param(self, finding):
@@ -319,16 +319,24 @@ class FindingVerifier:
         if not param:
             return {"verdict": INCONCLUSIVE, "detail": "No parameter to test."}
         async with self._client() as c:
-            # Boolean differential
+            # Boolean differential — must REPEAT. A single-shot length diff
+            # on a dynamic page (nonces, timestamps) over-confirms.
             try:
                 t_url = self._inject(f.url, param, "1' AND '1'='1")
                 fa_url = self._inject(f.url, param, "1' AND '1'='2")
                 if self._allowed(t_url) and self._allowed(fa_url):
                     rt = await c.get(t_url)
                     rf = await c.get(fa_url)
-                    if abs(len(rt.text) - len(rf.text)) > 40 and rt.status_code == rf.status_code:
-                        return {"verdict": CONFIRMED,
-                                "detail": "Boolean-based content differential between true/false payloads."}
+                    diff1 = abs(len(rt.text) - len(rf.text))
+                    if diff1 > 40 and rt.status_code == rf.status_code:
+                        rt2 = await c.get(t_url)
+                        rf2 = await c.get(fa_url)
+                        diff2 = abs(len(rt2.text) - len(rf2.text))
+                        stable = (abs(len(rt2.text) - len(rt.text)) <= 40
+                                  and abs(len(rf2.text) - len(rf.text)) <= 40)
+                        if diff2 > 40 and stable:
+                            return {"verdict": CONFIRMED,
+                                    "detail": "Boolean-based content differential between true/false payloads (reproduced)."}
             except Exception:
                 pass
             # Time-based differential

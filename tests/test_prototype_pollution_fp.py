@@ -40,18 +40,20 @@ def _inactive():
 
 
 def _run(handler):
-    orig = pp_mod.httpx.AsyncClient
+    # Patch make_client's inner transport so the ScopeGuardTransport stays in
+    # the request path while no real network is touched.
+    orig = pp_mod.make_client
 
-    def patched(*a, **kw):
-        kw["transport"] = httpx.MockTransport(handler)
-        return orig(*a, **kw)
+    def patched(scope, *a, **kw):
+        kw["inner"] = httpx.MockTransport(handler)
+        return orig(scope, *a, **kw)
 
-    pp_mod.httpx.AsyncClient = patched
+    pp_mod.make_client = patched
     try:
         return asyncio.run(
             PrototypePollutionTool(FakeScope()).execute(url="https://www.noteboat.store/"))
     finally:
-        pp_mod.httpx.AsyncClient = orig
+        pp_mod.make_client = orig
 
 
 def _html_reflect_handler(request):

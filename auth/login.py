@@ -255,6 +255,9 @@ async def perform_login(cfg: LoginConfig, *, verify_tls: bool = False,
     kwargs = dict(timeout=15, follow_redirects=True, verify=verify_tls)
     if transport is not None:
         kwargs["transport"] = transport
+    # NOTE: raw httpx client is deliberate — the login flow bootstraps the
+    # session that the ScopeManager is built around, so no scope exists yet;
+    # it only ever contacts the configured login/OTP URLs on the target.
     try:
         async with httpx.AsyncClient(**kwargs) as client:
             otp = _resolve_otp(cfg)

@@ -1,10 +1,8 @@
 import os
 import sys
 import time
-import json
 import shutil
 import asyncio
-import subprocess
 import tempfile
 from urllib.parse import (
     urlparse,
@@ -13,7 +11,7 @@ from urllib.parse import (
     urlunparse,
 )
 
-import httpx
+from core.safe_http import make_client
 
 # Import centralized payloads
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
@@ -314,10 +312,6 @@ class SQLiTool:
                     seen_types.add(sqli_type)
 
         # ── Extract DBMS ──
-        dbms_markers = [
-            "back-end dbms:",
-            "web application technology:",
-        ]
         for line in stdout_text.splitlines():
             line_stripped = line.strip().lower()
             if line_stripped.startswith("back-end dbms:"):
@@ -413,7 +407,7 @@ class SQLiTool:
         print(f"[*] WhiteWidow: Running scan on {url} param={parameter}")
 
         try:
-            async with httpx.AsyncClient(
+            async with make_client(self.scope, 
                 timeout=timeout,
                 follow_redirects=True,
                 headers=ww_headers,
@@ -478,7 +472,7 @@ class SQLiTool:
 
         # Determine method: if param not in URL query, use POST
         parsed = urlparse(url)
-        params = dict(
+        dict(
             parse_qsl(
                 parsed.query,
                 keep_blank_values=True
@@ -512,7 +506,7 @@ class SQLiTool:
             req_headers[header_name] = self.scope.cookie
 
         try:
-            async with httpx.AsyncClient(
+            async with make_client(self.scope, 
                 timeout=10, follow_redirects=True, headers=req_headers
             ) as client:
                 for payload in test_payloads:
@@ -522,27 +516,40 @@ class SQLiTool:
                         )
                         body_lower = res.text.lower()
 
-                        # Auth bypass detection: login returns 200 with token
+                        # Auth bypass detection: login returns 200 with a real
+                        # session token. Requires extracting an actual token
+                        # VALUE — error JSON like {"error": "invalid token"}
+                        # contains the word "token" too, and treating that as a
+                        # bypass both false-positives AND poisons the scan by
+                        # rolling a bogus token out to every tool.
                         if is_login_endpoint and res.status_code == 200:
                             try:
                                 resp_json = res.json()
                                 resp_str = str(resp_json).lower()
-                                if any(k in resp_str for k in [
-                                    "token", "authentication",
-                                    "access_token", "bearer"
-                               ]):
-                                    error_detected = True
-                                    db_guess = "Auth_Bypass"
-                                    successful_payload = payload
-                                    # Extract the token
-                                    auth_data = resp_json.get(
-                                        "authentication", resp_json
-                                    )
-                                    auth_token = (
-                                        auth_data.get("token")
+                                # Error-shaped responses are not bypasses.
+                                is_error = any(m in resp_str for m in [
+                                    "error", "fail", "invalid", "denied",
+                                    "incorrect", "unauthorized", "wrong",
+                                ])
+                                # Extract an actual token VALUE (nested
+                                # {"authentication": {"token": ...}} or flat).
+                                token_val = None
+                                if isinstance(resp_json, dict):
+                                    auth_data = resp_json.get("authentication")
+                                    if isinstance(auth_data, dict):
+                                        token_val = auth_data.get("token")
+                                    token_val = (
+                                        token_val
                                         or resp_json.get("token")
                                         or resp_json.get("access_token")
                                     )
+                                if (not is_error
+                                        and isinstance(token_val, str)
+                                        and len(token_val) >= 8):
+                                    error_detected = True
+                                    db_guess = "Auth_Bypass"
+                                    successful_payload = payload
+                                    auth_token = token_val
                                     break
                             except Exception:
                                 pass
@@ -565,14 +572,33 @@ class SQLiTool:
             pass
 
         # 2. Time-based Blind SQLi (try ALL database types)
+        # Requires a BASELINE comparison AND a repeating delay. The old
+        # single-shot ">2.5s" check flagged any slow endpoint (GC pause,
+        # network jitter, tarpit) — a classic false-positive source.
         time_detected = False
+        time_suspect = False
         time_db = None
 
         if not error_detected:
             try:
-                async with httpx.AsyncClient(
+                async with make_client(self.scope, 
                     timeout=12, follow_redirects=True, headers=req_headers
                 ) as client:
+                    # Baseline: 2 samples of the ORIGINAL value, keep the min
+                    # (least-congested estimate of the true round-trip).
+                    base_times = []
+                    for _ in range(2):
+                        t0 = time.monotonic()
+                        try:
+                            await self._send_request(
+                                client, url, parameter,
+                                "1", method, form_data
+                            )
+                        except Exception:
+                            pass
+                        base_times.append(time.monotonic() - t0)
+                    baseline = min(base_times) if base_times else 0.0
+
                     for db_name, payloads in sqli_payloads.TIME_BASED.items():
                         if time_detected:
                             break
@@ -586,11 +612,24 @@ class SQLiTool:
                             except Exception:
                                 pass
                             elapsed = time.monotonic() - start
-                            if elapsed > 2.5:
-                                time_detected = True
-                                time_db = db_name
-                                successful_payload = payload
-                                break
+                            if elapsed > 2.5 and elapsed > baseline + 2.0:
+                                # Confirmation: the SAME payload must delay
+                                # again — transient slowness must not flag.
+                                start = time.monotonic()
+                                try:
+                                    await self._send_request(
+                                        client, url, parameter,
+                                        payload, method, form_data
+                                    )
+                                except Exception:
+                                    pass
+                                elapsed2 = time.monotonic() - start
+                                if elapsed2 > 2.5 and elapsed2 > baseline + 2.0:
+                                    time_detected = True
+                                    time_db = db_name
+                                    successful_payload = payload
+                                    break
+                                time_suspect = True
             except Exception:
                 pass
 
@@ -628,7 +667,8 @@ class SQLiTool:
         whitewidow_vuln = whitewidow_result.get("whitewidow_vulnerable", False)
         sqlmap_vuln = sqlmap_result.get("sqlmap_vulnerable", False)
 
-        candidate = error_detected or time_detected or sqlmap_vuln or whitewidow_vuln
+        candidate = (error_detected or time_detected or time_suspect
+                     or sqlmap_vuln or whitewidow_vuln)
         technique = (
             "error_based" if error_detected
             else ("time_based" if time_detected
@@ -659,8 +699,11 @@ class SQLiTool:
         if not successful_payload and sqlmap_result.get("sqlmap_payloads"):
             successful_payload = sqlmap_result["sqlmap_payloads"][0]
 
-        # Determine validated status
-        validated = error_detected or sqlmap_vuln or whitewidow_vuln
+        # Validated requires reproduced/strong evidence: an SQL error in the
+        # response, a CONFIRMED time delay, or an external engine's verdict.
+        # A one-off slow response (time_suspect) is candidate-only.
+        validated = (error_detected or time_detected
+                     or sqlmap_vuln or whitewidow_vuln)
 
         final_result = {
             "success": True,

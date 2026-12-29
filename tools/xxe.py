@@ -4,7 +4,7 @@ POSTs crafted XML documents to the target and looks for leaked file contents
 (high confidence) or XML-parser error signatures (indicates XML is parsed, so
 the surface is reachable). URL-level tool — no parameter required.
 """
-import httpx
+from core.safe_http import make_client
 from payloads import xxe as P
 
 
@@ -26,7 +26,7 @@ class XXETool:
         validated = False
         evidence = []
         try:
-            async with httpx.AsyncClient(timeout=10, follow_redirects=True,
+            async with make_client(self.scope, timeout=10, follow_redirects=True,
                                          headers=req_headers) as client:
                 for payload in P.PAYLOADS:
                     for ctype in P.CONTENT_TYPES:

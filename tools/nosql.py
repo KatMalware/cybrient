@@ -5,7 +5,7 @@ from urllib.parse import (
     urlunparse,
 )
 
-import httpx
+from core.safe_http import make_client
 
 
 _MONGO_SIGNS = ("mongoerror", "mongoclient", "bson", "objectid",
@@ -84,7 +84,7 @@ class NoSQLiTool:
                 "reason": "Parameter not in URL"
             }
 
-        original_value = params.get(parameter, "")
+        params.get(parameter, "")
 
         # NoSQL operator canaries appended to
         # the query string directly
@@ -104,7 +104,7 @@ class NoSQLiTool:
             req_headers[header_name] = self.scope.cookie
 
         try:
-            async with httpx.AsyncClient(
+            async with make_client(self.scope, 
                 timeout=10,
                 follow_redirects=True,
                 headers=req_headers

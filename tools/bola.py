@@ -28,7 +28,7 @@ from __future__ import annotations
 
 import difflib
 
-import httpx
+from core.safe_http import make_client
 
 import os
 import sys
@@ -83,7 +83,7 @@ class BolaTool:
             }
 
         id_a, id_b = self.identities[0], self.identities[1]
-        async with httpx.AsyncClient(timeout=10, follow_redirects=False) as client:
+        async with make_client(self.scope, timeout=10, follow_redirects=False) as client:
             resp_a = await self._get(client, url, id_a.headers())
             resp_b = await self._get(client, url, id_b.headers())
             resp_u = await self._get(client, url, {})

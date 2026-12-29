@@ -7,7 +7,7 @@ Black-box inference in two steps:
      deserialization-stack error — strong confirmation the value is unpickled
      server-side.
 """
-import httpx
+from core.safe_http import make_client
 from payloads import deserialization as P
 
 
@@ -43,7 +43,7 @@ class DeserializationTool:
         validated = False
         evidence = []
         try:
-            async with httpx.AsyncClient(timeout=8, follow_redirects=True,
+            async with make_client(self.scope, timeout=8, follow_redirects=True,
                                          headers=req_headers) as client:
                 try:
                     r = await client.get(url)

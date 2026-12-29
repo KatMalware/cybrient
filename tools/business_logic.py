@@ -11,7 +11,7 @@ Probes REST API endpoints for logic-level vulnerabilities:
 import json
 from urllib.parse import urljoin
 
-import httpx
+from core.safe_http import make_client
 
 
 class BusinessLogicTool:
@@ -42,7 +42,7 @@ class BusinessLogicTool:
         findings = []
 
         try:
-            async with httpx.AsyncClient(
+            async with make_client(self.scope, 
                 timeout=10,
                 follow_redirects=True,
                 headers=req_headers,

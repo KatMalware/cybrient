@@ -1,5 +1,4 @@
 import re
-import httpx
 
 from bs4 import BeautifulSoup
 from urllib.parse import urljoin, urlparse, urldefrag
@@ -200,7 +199,7 @@ class CrawlerTool:
                             )
                             # Update the URL references for HTTPS
                             current_url = https_url
-                        except Exception as exc2:
+                        except Exception:
                             print(
                                 f"[!] Request failed: "
                                 f"{current_url} "
@@ -490,7 +489,6 @@ class CrawlerTool:
                             next_url
                         )
 
-                    clean_url = next_url
 
                     # ---------------------------------------------
                     # Endpoint

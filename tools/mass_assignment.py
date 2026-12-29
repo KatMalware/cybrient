@@ -6,7 +6,7 @@ APIs), then falls back to form-encoded. Best run against write endpoints
 (signup, profile-update, create-resource).
 """
 import json as _json
-import httpx
+from core.safe_http import make_client
 from payloads import mass_assignment as P
 
 
@@ -31,7 +31,7 @@ class MassAssignmentTool:
         detected = False
         evidence = []
         try:
-            async with httpx.AsyncClient(timeout=8, follow_redirects=True,
+            async with make_client(self.scope, timeout=8, follow_redirects=True,
                                          headers=req_headers) as client:
                 attempts = [
                     ("json", {"content": _json.dumps(injected).encode(),

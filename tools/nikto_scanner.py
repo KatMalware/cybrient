@@ -1,5 +1,4 @@
 import os
-import sys
 import json
 import shutil
 import asyncio
@@ -217,7 +216,7 @@ class NiktoTool:
                 }
 
             stdout_text = stdout_bytes.decode("utf-8", errors="replace")
-            stderr_text = stderr_bytes.decode("utf-8", errors="replace")
+            stderr_bytes.decode("utf-8", errors="replace")
 
             # Parse JSON output file
             findings = []

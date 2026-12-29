@@ -1,4 +1,3 @@
-import asyncio
 
 class CodeExecutorTool:
     name = 'code_executor'

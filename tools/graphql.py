@@ -1,7 +1,7 @@
 """GraphQL introspection-exposure tool."""
 from urllib.parse import urljoin, urlparse
 import json as _json
-import httpx
+from core.safe_http import make_client
 from payloads import graphql as P
 
 
@@ -25,7 +25,7 @@ class GraphQLTool:
         detected = False
         found = []
         try:
-            async with httpx.AsyncClient(timeout=8, follow_redirects=True) as client:
+            async with make_client(self.scope, timeout=8, follow_redirects=True) as client:
                 for ep in P.ENDPOINTS:
                     target = urljoin(base + "/", ep.lstrip("/"))
                     if not self.scope.is_allowed(target):

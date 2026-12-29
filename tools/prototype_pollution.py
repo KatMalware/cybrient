@@ -5,7 +5,7 @@ string and a JSON body, then checks for the marker reflecting into an
 unexpected context or server errors characteristic of a polluted prototype.
 """
 from urllib.parse import urlparse, parse_qsl, urlencode, urlunparse
-import httpx
+from core.safe_http import make_client
 from payloads import prototype_pollution as P
 from recon.baseline import ensure as ensure_baseline
 
@@ -42,7 +42,7 @@ class PrototypePollutionTool:
         parsed0 = urlparse(url)
         base_url = f"{parsed0.scheme}://{parsed0.netloc}"
         try:
-            async with httpx.AsyncClient(timeout=8, follow_redirects=True,
+            async with make_client(self.scope, timeout=8, follow_redirects=True,
                                          headers=req_headers) as client:
                 # Catch-all baseline: a SPA serves index.html for every path and
                 # echoes the URL, so marker reflection there is pure noise.

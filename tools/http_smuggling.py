@@ -1,6 +1,7 @@
 from urllib.parse import urlparse
 
 import httpx
+from core.safe_http import make_client
 
 
 class HTTPSmugglingTool:
@@ -24,7 +25,7 @@ class HTTPSmugglingTool:
         smuggling_detected = False
         technique = None
 
-        parsed = urlparse(url)
+        urlparse(url)
 
         req_headers = {}
         if getattr(self.scope, "cookie", None):
@@ -40,7 +41,7 @@ class HTTPSmugglingTool:
         # -------------------------------------------------
 
         try:
-            async with httpx.AsyncClient(
+            async with make_client(self.scope, 
                 timeout=10,
                 follow_redirects=False,
                 headers=req_headers
@@ -200,7 +201,7 @@ class HTTPSmugglingTool:
         ]
 
         try:
-            async with httpx.AsyncClient(
+            async with make_client(self.scope, 
                 timeout=8,
                 follow_redirects=False,
                 headers=req_headers

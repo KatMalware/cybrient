@@ -32,7 +32,7 @@ import random
 import string
 from urllib.parse import urlparse
 
-import httpx
+from core.safe_http import make_client
 
 
 def _rand(n: int = 16) -> str:
@@ -196,7 +196,7 @@ async def ensure(scope, base_url: str, headers=None):
             return existing
         is_allowed = getattr(scope, "is_allowed", None)
         try:
-            async with httpx.AsyncClient(timeout=8, follow_redirects=True,
+            async with make_client(scope, timeout=8, follow_redirects=True,
                                          verify=False, headers=headers or {}) as client:
                 bl = await build(client, base_url, is_allowed=is_allowed)
         except Exception:

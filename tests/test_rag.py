@@ -8,9 +8,8 @@ import sys
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
 from rag.knowledge import KnowledgeRetriever
-from rag.embeddings import get_embedder, HashingEmbedder, RemoteEmbedder
-from rag.vector_store import get_vector_store, TfidfVectorStore, EmbeddingVectorStore
-from rag.documents import chunk_text, format_for_prompt, looks_secret, Chunk
+from rag.embeddings import get_embedder, RemoteEmbedder
+from rag.documents import looks_secret
 
 _fail = []
 

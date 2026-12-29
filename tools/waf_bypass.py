@@ -21,7 +21,7 @@ from __future__ import annotations
 
 from urllib.parse import urlparse, parse_qsl, urlencode, urlunparse
 
-import httpx
+from core.safe_http import make_client
 
 from evasion.waf import fingerprint_waf, is_block_response
 from evasion.bypass import send_adaptive
@@ -75,7 +75,7 @@ class WAFBypassTool:
         }
 
         try:
-            async with httpx.AsyncClient(timeout=8, follow_redirects=True,
+            async with make_client(self.scope, timeout=8, follow_redirects=True,
                                          headers=headers, verify=False) as client:
                 # ---- baseline (benign) ----
                 try:
@@ -109,7 +109,7 @@ class WAFBypassTool:
 
                 if not result["attacks_blocked"]:
                     result["reason"] = (
-                        f"Attack traffic is NOT being blocked"
+                        "Attack traffic is NOT being blocked"
                         + (f" (control fingerprinted: {result['waf']})" if result["waf"]
                            else " (no WAF fingerprinted)")
                         + " — scanner can proceed normally.")

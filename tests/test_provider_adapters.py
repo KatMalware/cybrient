@@ -97,7 +97,7 @@ def test_llm_config_env_and_validate():
     check("sk-SECRET-abcd1234" not in summary and "…1234" in summary,
           "redacted_summary masks the API key")
 
-    bad = CFG.load_llm_config.__wrapped__ if hasattr(CFG.load_llm_config, "__wrapped__") else None
+    CFG.load_llm_config.__wrapped__ if hasattr(CFG.load_llm_config, "__wrapped__") else None
     ok2, msgs2 = CFG.validate({"model": "", "timeout": 0, "retries": -1})
     check(not ok2 and any("No model" in m for m in msgs2),
           "invalid config fails validate() with clear messages")
