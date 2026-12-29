@@ -1,0 +1,46 @@
+# VCS and local state
+.git
+.gitignore
+.env
+.env.*
+!.env.example
+
+# Python caches / build artifacts
+__pycache__/
+*.py[cod]
+*.egg-info/
+.eggs/
+build/
+dist/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.venv/
+venv/
+
+# Test suite and CI (run on the host, not shipped in the image)
+tests/
+ci/
+
+# Docs and dev-only assets
+docs/
+*.md
+!README.md
+
+# Local targets / lab environments — never bake into an image
+pentest-lab/
+prompt-injection-dataset/
+
+# Local run output
+data/
+reports/
+cybrient_report.*
+state.json
+*.log
+
+# Docker packaging itself
+Dockerfile
+docker-compose.yml
+.dockerignore
+
+# Keep datasets/ — the ML classifier and payload DB load it at runtime.

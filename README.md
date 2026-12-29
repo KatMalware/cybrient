@@ -80,6 +80,23 @@ CYBRIENT_LLM=groq/qwen/qwen3.8-27b
 # CYBRIENT_LLM=ollama/llama3.2:latest
 ```
 
+### Docker
+
+```bash
+# Build both images (agent + tool-execution sandbox)
+docker compose build
+
+# Run a scan (API keys come from your .env)
+docker compose run --rm cybrient scan --target http://target.local
+
+# Target on the Docker host (DVWA, Juice Shop, ...):
+docker compose run --rm cybrient scan --target http://host.docker.internal:8080
+```
+
+Reports and scan state persist in `./data` (mounted at `/data`). The agent
+spawns sandboxed tool containers through the host Docker socket; without
+that mount it falls back to unsandboxed local execution.
+
 ---
 
 ## 🚀 Usage

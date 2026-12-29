@@ -1,0 +1,36 @@
+# Cybrient deployment.
+#
+# `docker compose build` produces both images:
+#   cybrient:latest         — the agent (this repo, root Dockerfile)
+#   cybrient-sandbox:latest — the isolated tool-execution sandbox
+#     (containers/Dockerfile; must match core/sandbox.py IMAGE_NAME)
+#
+# Run a scan:
+#   docker compose run --rm cybrient scan --target http://target.local
+#
+# Target running on the host (DVWA, Juice Shop, ...): use
+# host.docker.internal instead of localhost, e.g.
+#   docker compose run --rm cybrient scan --target http://host.docker.internal:8080
+# (On Linux, add `network_mode: host` to the cybrient service instead.)
+services:
+  cybrient:
+    build: .
+    image: cybrient:latest
+    env_file:
+      - .env # LLM keys: GEMINI_API_KEY / OPENAI_API_KEY / CYBRIENT_LLM / ...
+    volumes:
+      # Reports and scan state (written to the process cwd) persist here.
+      - ./data:/data
+      # Host Docker socket: lets the agent spawn sandboxed tool containers.
+      # Omit this mount to force the local (unsandboxed) fallback.
+      - /var/run/docker.sock:/var/run/docker.sock
+    extra_hosts:
+      # Reach targets listening on the Docker host.
+      - "host.docker.internal:host-gateway"
+
+  sandbox-image:
+    # Build-only service so `docker compose build` also produces the
+    # sandbox image the agent expects (core/sandbox.py: IMAGE_NAME).
+    build: ./containers
+    image: cybrient-sandbox:latest
+    profiles: ["build"]
